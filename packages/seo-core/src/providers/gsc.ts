@@ -1,18 +1,20 @@
 /**
  * Google Search Console auth.
  *
- * Supports two credential styles:
+ * Supports three credential styles, tried in this order:
  *
- * 1. **Service account JSON** (recommended, long-lived). A JWT assertion is
- *    signed locally with the account's private key and exchanged for a
- *    short-lived access token. Tokens are cached in-process and re-minted
- *    automatically before they expire, so no manual `gcloud` step is needed.
- * 2. **Static `GSC_ACCESS_TOKEN`** (legacy). Used verbatim — the caller is
+ * 1. **Service account JSON** (long-lived). A JWT assertion is signed locally
+ *    with the account's private key and exchanged for a short-lived access
+ *    token. Tokens are cached in-process and re-minted automatically before
+ *    they expire, so no manual `gcloud` step is needed. Requires the service
+ *    account email to be added as a user on the Search Console property.
+ * 2. **OAuth refresh token** (long-lived, no per-user invitation needed).
+ *    A refresh token obtained once from an account that already has access to
+ *    the property is exchanged for access tokens on demand, also cached and
+ *    refreshed automatically. Useful when the property rejects service
+ *    account invitations ("email not found").
+ * 3. **Static `GSC_ACCESS_TOKEN`** (legacy). Used verbatim — the caller is
  *    responsible for refreshing it (tokens live ~1 hour).
- *
- * The service account email must be added as a user on the Search Console
- * property (Settings → Users and permissions → Add user, "Restricted" is
- * enough for read-only query data).
  */
 
 import { createSign } from 'node:crypto';
@@ -30,7 +32,13 @@ export interface ServiceAccountCredentials {
   token_uri?: string;
 }
 
-export type GscTokenSource = 'service_account' | 'static_token';
+export interface OAuthClientCredentials {
+  client_id: string;
+  client_secret: string;
+  refresh_token: string;
+}
+
+export type GscTokenSource = 'service_account' | 'oauth_refresh' | 'static_token';
 
 export interface GscAuth {
   source: GscTokenSource;
@@ -99,6 +107,65 @@ export async function loadServiceAccount(
       error: `Service account JSON is not valid JSON: ${err instanceof Error ? err.message : String(err)}`,
     };
   }
+}
+
+/* ────────────────────────── JWT assertion ────────────────────────── */
+
+/**
+ * Reads OAuth client credentials for the refresh-token flow from
+ * `GSC_OAUTH_CLIENT_ID` + `GSC_OAUTH_CLIENT_SECRET` + `GSC_OAUTH_REFRESH_TOKEN`,
+ * or from `GSC_OAUTH_JSON` (inline/base64 JSON holding those three fields).
+ * Returns null when no refresh-token credentials are configured.
+ */
+export function loadOAuthCredentials(
+  env: Record<string, string | undefined>,
+): { credentials: OAuthClientCredentials | null; error?: string } {
+  const inline = env.GSC_OAUTH_JSON?.trim();
+
+  if (inline) {
+    let raw = inline;
+    if (!raw.startsWith('{')) {
+      try {
+        const decoded = Buffer.from(raw, 'base64').toString('utf8').trim();
+        if (decoded.startsWith('{')) raw = decoded;
+      } catch { /* fall through to the JSON parse below */ }
+    }
+    try {
+      const parsed = JSON.parse(raw) as Partial<OAuthClientCredentials>;
+      if (!parsed.client_id || !parsed.client_secret || !parsed.refresh_token) {
+        return {
+          credentials: null,
+          error: 'GSC_OAUTH_JSON is missing client_id, client_secret or refresh_token.',
+        };
+      }
+      return {
+        credentials: {
+          client_id: parsed.client_id,
+          client_secret: parsed.client_secret,
+          refresh_token: parsed.refresh_token,
+        },
+      };
+    } catch (err) {
+      return {
+        credentials: null,
+        error: `GSC_OAUTH_JSON is not valid JSON: ${err instanceof Error ? err.message : String(err)}`,
+      };
+    }
+  }
+
+  const clientId = env.GSC_OAUTH_CLIENT_ID?.trim();
+  const clientSecret = env.GSC_OAUTH_CLIENT_SECRET?.trim();
+  const refreshToken = env.GSC_OAUTH_REFRESH_TOKEN?.trim();
+  if (!clientId && !clientSecret && !refreshToken) return { credentials: null };
+  if (!clientId || !clientSecret || !refreshToken) {
+    return {
+      credentials: null,
+      error: 'OAuth refresh-token auth needs all three of GSC_OAUTH_CLIENT_ID, GSC_OAUTH_CLIENT_SECRET and GSC_OAUTH_REFRESH_TOKEN.',
+    };
+  }
+  return {
+    credentials: { client_id: clientId, client_secret: clientSecret, refresh_token: refreshToken },
+  };
 }
 
 /* ────────────────────────── JWT assertion ────────────────────────── */
@@ -196,11 +263,48 @@ async function mintServiceAccountToken(
   return entry;
 }
 
+async function mintRefreshTokenAccessToken(
+  credentials: OAuthClientCredentials,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CachedToken> {
+  const key = `oauth:${credentials.client_id}:${credentials.refresh_token.slice(-24)}`;
+  const cached = tokenCache.get(key);
+  if (cached && cached.expiresAt - EXPIRY_SKEW_MS > Date.now()) return cached;
+
+  const res = await fetchImpl(DEFAULT_TOKEN_URI, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: credentials.client_id,
+      client_secret: credentials.client_secret,
+      refresh_token: credentials.refresh_token,
+    }).toString(),
+  });
+
+  const json = (await res.json()) as {
+    access_token?: string;
+    expires_in?: number;
+    error?: string;
+    error_description?: string;
+  };
+
+  if (!res.ok || !json.access_token) {
+    const detail = json.error_description ?? json.error ?? `HTTP ${res.status}`;
+    throw new Error(`Google token endpoint rejected the refresh token: ${detail}`);
+  }
+
+  const expiresAt = Date.now() + (json.expires_in ?? 3600) * 1000;
+  const entry: CachedToken = { token: json.access_token, expiresAt };
+  tokenCache.set(key, entry);
+  return entry;
+}
+
 /**
  * Resolves GSC credentials from the environment.
  *
- * Precedence: service account (auto-refreshing) → static `GSC_ACCESS_TOKEN`.
- * Returns null when neither is present.
+ * Precedence: service account → OAuth refresh token → static `GSC_ACCESS_TOKEN`.
+ * Returns null when none is present.
  */
 export async function resolveGscAuth(
   env: Record<string, string | undefined>,
@@ -216,12 +320,22 @@ export async function resolveGscAuth(
     };
   }
 
+  const oauth = loadOAuthCredentials(env);
+  if (oauth.credentials) {
+    return {
+      auth: {
+        source: 'oauth_refresh',
+        getToken: async () => (await mintRefreshTokenAccessToken(oauth.credentials!)).token,
+      },
+    };
+  }
+
   const staticToken = env.GSC_ACCESS_TOKEN?.trim();
   if (staticToken) {
     return { auth: { source: 'static_token', getToken: async () => staticToken } };
   }
 
-  return { auth: null, error };
+  return { auth: null, error: error ?? oauth.error };
 }
 
 /* ────────────────────────── site property discovery ────────────────────────── */
@@ -251,7 +365,8 @@ export async function discoverGscSiteUrl(
       return {
         siteUrl: null,
         available,
-        error: 'The service account has no Search Console properties. Add its email as a user on the property.',
+        error:
+          'The GSC credential has no Search Console properties. Add the service account email as a user on the property, or use OAuth refresh-token auth for an account that already owns it.',
       };
     }
 

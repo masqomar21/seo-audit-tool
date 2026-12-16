@@ -89,6 +89,10 @@ export function buildServer(): FastifyInstance {
       gsc: Boolean(
         process.env.GSC_SERVICE_ACCOUNT_JSON?.trim() ||
           process.env.GSC_SERVICE_ACCOUNT_FILE?.trim() ||
+          process.env.GSC_OAUTH_JSON?.trim() ||
+          (process.env.GSC_OAUTH_CLIENT_ID?.trim() &&
+            process.env.GSC_OAUTH_CLIENT_SECRET?.trim() &&
+            process.env.GSC_OAUTH_REFRESH_TOKEN?.trim()) ||
           process.env.GSC_ACCESS_TOKEN?.trim(),
       ),
       whois: Boolean(process.env.WHOIS_API_KEY && process.env.WHOIS_API_URL),

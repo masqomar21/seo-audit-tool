@@ -49,15 +49,26 @@ const domain = process.argv[2] ?? '';
 const hasJson = Boolean(env.GSC_SERVICE_ACCOUNT_JSON?.trim());
 const hasFile = Boolean(env.GSC_SERVICE_ACCOUNT_FILE?.trim());
 const hasToken = Boolean(env.GSC_ACCESS_TOKEN?.trim());
+const oauthVars = {
+  clientId: env.GSC_OAUTH_CLIENT_ID?.trim() ?? '',
+  clientSecret: env.GSC_OAUTH_CLIENT_SECRET?.trim() ?? '',
+  refreshToken: env.GSC_OAUTH_REFRESH_TOKEN?.trim() ?? '',
+};
+const hasOAuthVars = Boolean(oauthVars.clientId && oauthVars.clientSecret && oauthVars.refreshToken);
+const hasOAuthJson = Boolean(env.GSC_OAUTH_JSON?.trim());
 
 say('Credential source');
 if (hasJson) console.log('  GSC_SERVICE_ACCOUNT_JSON  set');
 if (hasFile) console.log(`  GSC_SERVICE_ACCOUNT_FILE  ${env.GSC_SERVICE_ACCOUNT_FILE}`);
+if (hasOAuthVars) console.log('  GSC_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN  set');
+if (hasOAuthJson) console.log('  GSC_OAUTH_JSON            set');
 if (hasToken) console.log('  GSC_ACCESS_TOKEN          set (static, no auto-refresh)');
 console.log(`  GSC_SITE_URL              ${env.GSC_SITE_URL?.trim() || '(auto-discover)'}`);
 
-if (!hasJson && !hasFile && !hasToken) {
-  fail('No GSC credentials configured. Set GSC_SERVICE_ACCOUNT_FILE or GSC_SERVICE_ACCOUNT_JSON.');
+if (!hasJson && !hasFile && !hasOAuthVars && !hasOAuthJson && !hasToken) {
+  fail(
+    'No GSC credentials configured. Set GSC_SERVICE_ACCOUNT_FILE / _JSON, GSC_OAUTH_* (refresh token), or GSC_ACCESS_TOKEN.',
+  );
   process.exit(1);
 }
 
@@ -98,7 +109,7 @@ if (raw) {
   }
 }
 
-/* ── 3. mint a token (service account) or use the static one ── */
+/* ── 3. mint a token (service account / OAuth refresh) or use the static one ── */
 let token;
 if (credentials) {
   say('Minting access token (RS256 JWT → oauth2.googleapis.com/token)');
@@ -140,6 +151,55 @@ if (credentials) {
   }
   token = json.access_token;
   ok(`Token minted — ${token.length} chars, expires in ${json.expires_in}s`);
+} else if (hasOAuthVars || hasOAuthJson) {
+  let oauth = hasOAuthVars ? oauthVars : null;
+  if (!oauth) {
+    let raw = env.GSC_OAUTH_JSON.trim();
+    if (!raw.startsWith('{')) {
+      const decoded = Buffer.from(raw, 'base64').toString('utf8').trim();
+      if (decoded.startsWith('{')) raw = decoded;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed.client_id && parsed.client_secret && parsed.refresh_token) {
+        oauth = {
+          clientId: parsed.client_id,
+          clientSecret: parsed.client_secret,
+          refreshToken: parsed.refresh_token,
+        };
+      }
+    } catch (err) {
+      fail(`GSC_OAUTH_JSON is not valid JSON: ${err.message}`);
+      process.exit(1);
+    }
+  }
+  if (!oauth) {
+    fail('GSC_OAUTH_JSON is missing client_id, client_secret or refresh_token.');
+    process.exit(1);
+  }
+
+  say('Exchanging the refresh token (oauth2.googleapis.com/token)');
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: oauth.clientId,
+      client_secret: oauth.clientSecret,
+      refresh_token: oauth.refreshToken,
+    }).toString(),
+  });
+  const json = await res.json();
+  if (!res.ok || !json.access_token) {
+    fail(`Token endpoint rejected the refresh token: ${json.error_description ?? json.error ?? `HTTP ${res.status}`}`);
+    console.error('\nCommon causes:');
+    console.error('  • Refresh token was revoked (re-run scripts/gsc-oauth.mjs)');
+    console.error('  • client_id / client_secret do not match the OAuth client that minted it');
+    console.error('  • System clock skewed (>5 min) — check `date -u`');
+    process.exit(1);
+  }
+  token = json.access_token;
+  ok(`Token minted — ${token.length} chars, expires in ${json.expires_in}s`);
 } else {
   token = env.GSC_ACCESS_TOKEN.trim();
   say('Using static GSC_ACCESS_TOKEN (no auto-refresh)');
@@ -166,7 +226,13 @@ const sitesJson = await sitesRes.json();
 const properties = (sitesJson.siteEntry ?? []).map((s) => s.siteUrl).filter(Boolean);
 if (properties.length === 0) {
   fail('The credential has no Search Console properties.');
-  console.error(`  Add ${credentials?.client_email ?? 'the account'} as a user on the property, then retry.`);
+  if (credentials) {
+    console.error(`  Add ${credentials.client_email} as a user on the property (Settings → Users and permissions), then retry.`);
+    console.error('  If Search Console refuses with "email not found", switch to OAuth refresh-token auth:');
+    console.error('    node scripts/gsc-oauth.mjs --client-id <id> --client-secret <secret>');
+  } else {
+    console.error('  The Google account behind this credential has no GSC property. Sign in as the property owner.');
+  }
   process.exit(1);
 }
 ok(`${properties.length} propert${properties.length === 1 ? 'y' : 'ies'} visible:`);

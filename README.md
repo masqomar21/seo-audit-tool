@@ -299,6 +299,7 @@ All thresholds, weights, patterns and security lists are in `seo-rules.config.js
 | `PAGESPEED_API_KEY` | — | Enables real Core Web Vitals |
 | `SERPAPI_KEY` | — | Live keyword rankings |
 | `GSC_SERVICE_ACCOUNT_FILE`, `GSC_SERVICE_ACCOUNT_JSON` | — | Search Console via service account (auto-refreshing token) |
+| `GSC_OAUTH_CLIENT_ID`, `GSC_OAUTH_CLIENT_SECRET`, `GSC_OAUTH_REFRESH_TOKEN` (or `GSC_OAUTH_JSON`) | — | Search Console via OAuth refresh token — no per-user invitation needed |
 | `GSC_SITE_URL` | auto-discovered | Pin the property, e.g. `sc-domain:example.com` |
 | `GSC_ACCESS_TOKEN` | — | Legacy static token (~1h, no auto-refresh) |
 | `WHOIS_API_KEY`, `WHOIS_API_URL` | — | WHOIS adapter |
@@ -308,9 +309,10 @@ All thresholds, weights, patterns and security lists are in `seo-rules.config.js
 
 ### Google Search Console setup
 
-GSC needs a credential, not just a key. The **service account** path is
-recommended: the token is signed locally and re-minted automatically, so there
-is no hourly manual refresh.
+GSC needs a credential, not just a key. There are two long-lived paths; both
+mint access tokens automatically, so there is no hourly manual refresh.
+
+#### Option A — service account (recommended)
 
 1. Create a project at [console.cloud.google.com](https://console.cloud.google.com) and
    enable **Google Search Console API** (APIs & Services → Library).
@@ -327,14 +329,31 @@ is no hourly manual refresh.
    GSC_SITE_URL=sc-domain:example.com   # optional — auto-discovered when empty
    ```
 
-5. Verify before deploying:
+#### Option B — OAuth refresh token (when GSC rejects the service account)
+
+Search Console sometimes refuses service-account emails with *"email not found"*.
+If that happens, use the Google account that already owns the property:
+
+1. APIs & Services → Credentials → Create credentials → OAuth client ID →
+   application type **Desktop app**. Note the client ID and secret.
+2. Run the one-time helper on a machine with a browser:
 
    ```bash
-   node scripts/check-gsc.mjs example.com
+   node scripts/gsc-oauth.mjs --client-id <id> --client-secret <secret>
    ```
 
-   It mints a token, lists the visible properties, resolves the one for the
-   domain, and runs a real 28-day `searchAnalytics/query`.
+   Open the printed URL, approve read-only access, and copy the printed
+   `GSC_OAUTH_*` lines into `.env` (or collapse them into one `GSC_OAUTH_JSON`).
+3. No "Add user" step is needed — the token belongs to an existing owner.
+
+#### Verify
+
+```bash
+node scripts/check-gsc.mjs example.com
+```
+
+It mints a token, lists the visible properties, resolves the one for the
+domain, and runs a real 28-day `searchAnalytics/query`.
 
 `GSC_ACCESS_TOKEN` is still supported as a legacy fallback for a static OAuth
 token, but it expires after ~1 hour and is never refreshed.

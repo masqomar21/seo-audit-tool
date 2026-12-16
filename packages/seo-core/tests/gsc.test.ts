@@ -5,6 +5,7 @@ import {
   clearGscTokenCache,
   discoverGscSiteUrl,
   GSC_READONLY_SCOPE,
+  loadOAuthCredentials,
   loadServiceAccount,
   resolveGscAuth,
   type ServiceAccountCredentials,
@@ -206,6 +207,104 @@ describe('resolveGscAuth', () => {
   });
 });
 
+describe('OAuth refresh-token auth', () => {
+  const OAUTH_ENV = {
+    GSC_OAUTH_CLIENT_ID: '123.apps.googleusercontent.com',
+    GSC_OAUTH_CLIENT_SECRET: 'GOCSPX-secret',
+    GSC_OAUTH_REFRESH_TOKEN: '1//refresh-token-value',
+  };
+
+  it('loads credentials from the three env vars', () => {
+    const { credentials } = loadOAuthCredentials(OAUTH_ENV);
+    expect(credentials).toEqual({
+      client_id: '123.apps.googleusercontent.com',
+      client_secret: 'GOCSPX-secret',
+      refresh_token: '1//refresh-token-value',
+    });
+  });
+
+  it('loads credentials from an inline JSON blob', () => {
+    const { credentials } = loadOAuthCredentials({
+      GSC_OAUTH_JSON: JSON.stringify({
+        client_id: 'a',
+        client_secret: 'b',
+        refresh_token: 'c',
+      }),
+    });
+    expect(credentials).toEqual({ client_id: 'a', client_secret: 'b', refresh_token: 'c' });
+  });
+
+  it('accepts base64 JSON', () => {
+    const encoded = Buffer.from(
+      JSON.stringify({ client_id: 'a', client_secret: 'b', refresh_token: 'c' }),
+    ).toString('base64');
+    expect(loadOAuthCredentials({ GSC_OAUTH_JSON: encoded }).credentials?.refresh_token).toBe('c');
+  });
+
+  it('returns null when nothing is set', () => {
+    expect(loadOAuthCredentials({}).credentials).toBeNull();
+  });
+
+  it('reports a readable error for a partial env configuration', () => {
+    const { credentials, error } = loadOAuthCredentials({ GSC_OAUTH_CLIENT_ID: 'only-id' });
+    expect(credentials).toBeNull();
+    expect(error).toMatch(/needs all three/i);
+  });
+
+  it('reports a readable error when the JSON is incomplete', () => {
+    const { credentials, error } = loadOAuthCredentials({
+      GSC_OAUTH_JSON: JSON.stringify({ client_id: 'a' }),
+    });
+    expect(credentials).toBeNull();
+    expect(error).toMatch(/missing client_id, client_secret or refresh_token/i);
+  });
+
+  it('is preferred over a static token but not over a service account', async () => {
+    expect((await resolveGscAuth({ ...OAUTH_ENV, GSC_ACCESS_TOKEN: 'ya29.static' })).auth?.source).toBe(
+      'oauth_refresh',
+    );
+    const inline = JSON.stringify({ client_email: CREDS.client_email, private_key: PRIVATE_PEM });
+    expect((await resolveGscAuth({ ...OAUTH_ENV, GSC_SERVICE_ACCOUNT_JSON: inline })).auth?.source).toBe(
+      'service_account',
+    );
+  });
+
+  it('exchanges the refresh token and caches the access token', async () => {
+    const fetchMock = vi.fn(async () =>
+      jsonResponse({ access_token: 'ya29.from-refresh', expires_in: 3600 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const { auth } = await resolveGscAuth(OAUTH_ENV);
+      expect(await auth!.getToken()).toBe('ya29.from-refresh');
+      expect(await auth!.getToken()).toBe('ya29.from-refresh');
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+      expect(url).toBe('https://oauth2.googleapis.com/token');
+      const body = String(init.body);
+      expect(body).toContain('grant_type=refresh_token');
+      expect(body).toContain('refresh_token=1%2F%2Frefresh-token-value');
+      expect(body).toContain('client_id=123.apps.googleusercontent.com');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('surfaces the Google error when the refresh token is revoked', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse({ error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }, 400)),
+    );
+    try {
+      const { auth } = await resolveGscAuth(OAUTH_ENV);
+      await expect(auth!.getToken()).rejects.toThrow(/expired or revoked/i);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe('discoverGscSiteUrl', () => {
   it('prefers an exact sc-domain property', async () => {
     const fetchMock = vi.fn(async () =>
@@ -233,7 +332,7 @@ describe('discoverGscSiteUrl', () => {
     const fetchMock = vi.fn(async () => jsonResponse({ siteEntry: [] }));
     const res = await discoverGscSiteUrl('masqomar.com', 'tok', fetchMock as unknown as typeof fetch);
     expect(res.siteUrl).toBeNull();
-    expect(res.error).toMatch(/Add its email as a user/i);
+    expect(res.error).toMatch(/Add the service account email as a user/i);
   });
 
   it('lists the visible properties when none match', async () => {

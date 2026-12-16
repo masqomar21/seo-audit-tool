@@ -206,7 +206,7 @@ export const keywordsRankingsModule: ModuleDefinition<KeywordsRankingsData> = {
           ? `Live data: ${serp.results.length} SERP result(s), ${gsc.queries.length} GSC query row(s).`
           : 'SERP API and Google Search Console are not configured — rankings are not estimated.',
       details: { serp, gsc },
-      recommendation: 'Configure SERPAPI_KEY, or GSC_SERVICE_ACCOUNT_JSON + GSC_SITE_URL, to enable live ranking data.',
+      recommendation: 'Configure SERPAPI_KEY, or GSC_SERVICE_ACCOUNT_JSON / GSC_OAUTH_REFRESH_TOKEN, to enable live ranking data.',
     });
 
     const data: KeywordsRankingsData = { source, message, serp, gsc, onPage };
