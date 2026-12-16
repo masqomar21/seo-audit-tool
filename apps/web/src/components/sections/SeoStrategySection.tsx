@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { Layers, Network, FileJson, BarChart2, Compass, CheckCircle2, XCircle } from 'lucide-react';
 import clsx from 'clsx';
 import type { AuditReport } from '@/lib/format';
@@ -8,7 +9,7 @@ import { IssuesTable } from '@/components/ui/IssuesTable';
 
 const PREFERRED_TYPES = ['Article', 'BreadcrumbList', 'FAQPage', 'Product', 'WebSite'];
 
-export function SeoStrategySection({ report }: { report: AuditReport }) {
+function SeoStrategySectionBase({ report }: { report: AuditReport }) {
   const mod = report.modules.seoStrategy;
   const data = mod.data;
 
@@ -22,11 +23,11 @@ export function SeoStrategySection({ report }: { report: AuditReport }) {
       />
       <div className="space-y-5 p-5 sm:p-6">
         {/* Schema coverage */}
-        <div className="rounded-xl border border-slate-200 p-4">
+        <div className="rounded-lg bg-sunken/50 p-4">
           <div className="mb-2.5 flex items-center gap-2">
-            <FileJson className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-            <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Rich-result schema coverage</span>
-            <Pill className="ml-auto bg-slate-100 text-slate-600">
+            <FileJson className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+            <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Rich-result schema coverage</span>
+            <Pill className="ml-auto bg-sunken text-ink-2">
               {data?.schema.valid ?? 0} valid · {data?.schema.invalid ?? 0} invalid
             </Pill>
           </div>
@@ -37,8 +38,8 @@ export function SeoStrategySection({ report }: { report: AuditReport }) {
                 <div
                   key={type}
                   className={clsx(
-                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-[11px] font-medium',
-                    present ? 'border-emerald-200 bg-emerald-50/50 text-emerald-700' : 'border-slate-200 bg-slate-50/50 text-slate-500',
+                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium',
+                    present ? 'border-success/30 bg-success-tint/60 text-success' : 'border-line bg-sunken/50 text-ink-3',
                   )}
                 >
                   {present ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> : <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />}
@@ -50,7 +51,7 @@ export function SeoStrategySection({ report }: { report: AuditReport }) {
           {data?.schema.types.length ? (
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {data.schema.types.map((t) => (
-                <Pill key={t} className="bg-slate-100 text-slate-600">{t}</Pill>
+                <Pill key={t} className="bg-sunken text-ink-2">{t}</Pill>
               ))}
             </div>
           ) : null}
@@ -116,22 +117,24 @@ function MetricTile({
   ok?: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 px-3.5 py-2.5">
-      <div className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-slate-500 uppercase">
+    <div className="rounded-lg bg-sunken/50 px-3.5 py-2.5">
+      <div className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-ink-3 uppercase">
         {icon}
         {label}
       </div>
-      <div className={clsx('mt-0.5 text-lg font-semibold', ok === false ? 'text-amber-600' : 'text-slate-900')}>{value}</div>
-      {hint ? <div className="mt-0.5 truncate text-[11px] text-slate-500">{hint}</div> : null}
+      <div className={clsx('mt-0.5 text-lg font-semibold', ok === false ? 'text-warn' : 'text-ink')}>{value}</div>
+      {hint ? <div className="mt-0.5 truncate text-xs text-ink-3">{hint}</div> : null}
     </div>
   );
 }
 
 function DepthItem({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg bg-slate-50 px-3 py-2 text-center">
-      <div className="text-lg font-semibold tabular-nums text-slate-900">{value}</div>
-      <div className="text-[10px] font-medium tracking-wide text-slate-500 uppercase">{label}</div>
+    <div className="rounded-lg bg-sunken px-3 py-2 text-center">
+      <div className="text-lg font-semibold tabular-nums text-ink">{value}</div>
+      <div className="text-[11px] font-medium tracking-wide text-ink-3 uppercase">{label}</div>
     </div>
   );
 }
+
+export const SeoStrategySection = memo(SeoStrategySectionBase);

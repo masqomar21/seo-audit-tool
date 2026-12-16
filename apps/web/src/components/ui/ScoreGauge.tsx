@@ -28,7 +28,7 @@ export function ScoreGauge({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#E2E8F0"
+          stroke="var(--color-line)"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -48,9 +48,9 @@ export function ScoreGauge({
           <span className="text-4xl font-bold tracking-tight tabular-nums" style={{ color: colors.hex }}>
             {score === null ? '—' : score}
           </span>
-          <span className="text-sm font-medium text-slate-400">/100</span>
+          <span className="text-sm font-medium text-ink-3">/100</span>
         </div>
-        <span className="mt-1 text-xs font-medium text-slate-500">{scoreBandLabel(score)}</span>
+        <span className="mt-1 text-xs font-medium text-ink-3">{scoreBandLabel(score)}</span>
       </div>
       <span className="sr-only">{label}</span>
     </div>
@@ -62,7 +62,7 @@ export function ScoreBar({ score, className = '' }: { score: number | null; clas
   const colors = scoreColor(score);
   const width = score === null ? 0 : Math.max(0, Math.min(100, score));
   return (
-    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-slate-100 ${className}`}>
+    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-sunken ${className}`}>
       <div
         className="h-full rounded-full transition-[width] duration-700 ease-out"
         style={{ width: `${width}%`, backgroundColor: colors.hex }}

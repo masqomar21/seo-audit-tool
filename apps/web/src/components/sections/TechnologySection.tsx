@@ -1,24 +1,25 @@
 'use client';
 
+import { memo } from 'react';
 import { Cpu, Code2, Server, Cloud, BarChart3, Tags } from 'lucide-react';
 import type { AuditReport } from '@/lib/format';
 import { Card, SectionHeader, DataSourceBadge, Pill } from '@/components/ui/primitives';
 import { IssuesTable } from '@/components/ui/IssuesTable';
 
 const CATEGORY_META: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
-  cms: { label: 'CMS', icon: <Code2 className="h-3.5 w-3.5" />, color: 'bg-violet-50 text-violet-700 ring-violet-200' },
-  framework: { label: 'Framework', icon: <Cpu className="h-3.5 w-3.5" />, color: 'bg-sky-50 text-sky-700 ring-sky-200' },
-  library: { label: 'Library', icon: <Cpu className="h-3.5 w-3.5" />, color: 'bg-sky-50 text-sky-700 ring-sky-200' },
-  server: { label: 'Server', icon: <Server className="h-3.5 w-3.5" />, color: 'bg-slate-100 text-slate-700 ring-slate-200' },
+  cms: { label: 'CMS', icon: <Code2 className="h-3.5 w-3.5" />, color: 'bg-accent-tint text-accent-ink ring-accent/25' },
+  framework: { label: 'Framework', icon: <Cpu className="h-3.5 w-3.5" />, color: 'bg-info-tint text-info ring-info/30' },
+  library: { label: 'Library', icon: <Cpu className="h-3.5 w-3.5" />, color: 'bg-info-tint text-info ring-info/30' },
+  server: { label: 'Server', icon: <Server className="h-3.5 w-3.5" />, color: 'bg-sunken text-ink-2 ring-line' },
   hosting: { label: 'Hosting', icon: <Cloud className="h-3.5 w-3.5" />, color: 'bg-indigo-50 text-indigo-700 ring-indigo-200' },
   cdn: { label: 'CDN', icon: <Cloud className="h-3.5 w-3.5" />, color: 'bg-cyan-50 text-cyan-700 ring-cyan-200' },
-  analytics: { label: 'Analytics', icon: <BarChart3 className="h-3.5 w-3.5" />, color: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
-  tagManager: { label: 'Tag Manager', icon: <Tags className="h-3.5 w-3.5" />, color: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
-  ecommerce: { label: 'E-commerce', icon: <Tags className="h-3.5 w-3.5" />, color: 'bg-amber-50 text-amber-700 ring-amber-200' },
-  other: { label: 'Other', icon: <Cpu className="h-3.5 w-3.5" />, color: 'bg-slate-100 text-slate-600 ring-slate-200' },
+  analytics: { label: 'Analytics', icon: <BarChart3 className="h-3.5 w-3.5" />, color: 'bg-success-tint text-success ring-success/30' },
+  tagManager: { label: 'Tag Manager', icon: <Tags className="h-3.5 w-3.5" />, color: 'bg-success-tint text-success ring-success/30' },
+  ecommerce: { label: 'E-commerce', icon: <Tags className="h-3.5 w-3.5" />, color: 'bg-warn-tint text-warn ring-warn/30' },
+  other: { label: 'Other', icon: <Cpu className="h-3.5 w-3.5" />, color: 'bg-sunken text-ink-2 ring-line' },
 };
 
-export function TechnologySection({ report }: { report: AuditReport }) {
+function TechnologySectionBase({ report }: { report: AuditReport }) {
   const mod = report.modules.technology;
   const data = mod.data;
 
@@ -43,7 +44,7 @@ export function TechnologySection({ report }: { report: AuditReport }) {
                 >
                   {meta.icon}
                   {d.name}
-                  <span className="rounded bg-white/60 px-1 text-[9px] font-bold tracking-wide uppercase opacity-70">
+                  <span className="rounded bg-surface/70 px-1 text-[11px] font-bold tracking-wide uppercase text-ink-2">
                     {d.confidence}
                   </span>
                 </span>
@@ -51,48 +52,48 @@ export function TechnologySection({ report }: { report: AuditReport }) {
             })}
           </div>
         ) : (
-          <p className="text-sm text-slate-500">No technology signatures detected.</p>
+          <p className="text-sm text-ink-3">No technology signatures detected.</p>
         )}
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="min-w-0 rounded-xl border border-slate-200 p-4">
-            <div className="mb-2 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Response headers</div>
+          <div className="min-w-0 rounded-lg bg-sunken/50 p-4">
+            <div className="mb-2 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Response headers</div>
             <dl className="space-y-1 text-xs">
               {data &&
                 Object.entries(data.headers)
                   .filter(([, v]) => v !== null)
                   .map(([k, v]) => (
                     <div key={k} className="flex items-start gap-2">
-                      <dt className="w-36 shrink-0 truncate font-mono text-[11px] text-slate-400">{k}</dt>
-                      <dd className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-700">{v}</dd>
+                      <dt className="w-36 shrink-0 truncate font-mono text-xs text-ink-3">{k}</dt>
+                      <dd className="min-w-0 flex-1 truncate font-mono text-xs text-ink-2">{v}</dd>
                     </div>
                   ))}
             </dl>
             {data && Object.values(data.headers).every((v) => v === null) ? (
-              <p className="text-xs text-slate-500">No notable headers.</p>
+              <p className="text-xs text-ink-3">No notable headers.</p>
             ) : null}
           </div>
 
-          <div className="min-w-0 rounded-xl border border-slate-200 p-4">
-            <div className="mb-2 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Meta & cookies</div>
+          <div className="min-w-0 rounded-lg bg-sunken/50 p-4">
+            <div className="mb-2 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Meta & cookies</div>
             <dl className="space-y-1.5 text-xs">
               <div className="flex items-start gap-2">
-                <dt className="w-24 shrink-0 text-slate-400">Generator</dt>
-                <dd className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-700">{data?.generator ?? '—'}</dd>
+                <dt className="w-24 shrink-0 text-ink-3">Generator</dt>
+                <dd className="min-w-0 flex-1 truncate font-mono text-xs text-ink-2">{data?.generator ?? '—'}</dd>
               </div>
               <div className="flex items-start gap-2">
-                <dt className="w-24 shrink-0 text-slate-400">X-Powered-By</dt>
-                <dd className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-700">{data?.poweredBy ?? '—'}</dd>
+                <dt className="w-24 shrink-0 text-ink-3">X-Powered-By</dt>
+                <dd className="min-w-0 flex-1 truncate font-mono text-xs text-ink-2">{data?.poweredBy ?? '—'}</dd>
               </div>
               <div className="flex items-start gap-2">
-                <dt className="w-24 shrink-0 text-slate-400">Cookies</dt>
+                <dt className="w-24 shrink-0 text-ink-3">Cookies</dt>
                 <dd className="flex min-w-0 flex-1 flex-wrap gap-1">
                   {data?.cookies.length ? (
                     data.cookies.slice(0, 8).map((c) => (
-                      <Pill key={c} className="bg-slate-100 text-[10px] text-slate-600">{c}</Pill>
+                      <Pill key={c} className="bg-sunken text-xs text-ink-2">{c}</Pill>
                     ))
                   ) : (
-                    <span className="text-slate-500">none set on this response</span>
+                    <span className="text-ink-3">none set on this response</span>
                   )}
                 </dd>
               </div>
@@ -105,3 +106,5 @@ export function TechnologySection({ report }: { report: AuditReport }) {
     </Card>
   );
 }
+
+export const TechnologySection = memo(TechnologySectionBase);

@@ -1,12 +1,13 @@
 'use client';
 
+import { memo } from 'react';
 import { MapPin, Phone, Building2, Languages, Code2, CheckCircle2, Circle } from 'lucide-react';
 import clsx from 'clsx';
 import type { AuditReport } from '@/lib/format';
 import { Card, SectionHeader, DataSourceBadge, Pill } from '@/components/ui/primitives';
 import { IssuesTable } from '@/components/ui/IssuesTable';
 
-export function LocalSeoSection({ report }: { report: AuditReport }) {
+function LocalSeoSectionBase({ report }: { report: AuditReport }) {
   const mod = report.modules.localSeo;
   const data = mod.data;
 
@@ -21,22 +22,22 @@ export function LocalSeoSection({ report }: { report: AuditReport }) {
       <div className="space-y-5 p-5 sm:p-6">
         <div className="grid gap-4 lg:grid-cols-2">
           {/* NAP schema */}
-          <div className="rounded-xl border border-slate-200 p-4">
+          <div className="rounded-lg bg-sunken/50 p-4">
             <div className="mb-2.5 flex items-center gap-2">
-              <Building2 className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-              <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Structured NAP data</span>
+              <Building2 className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+              <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Structured NAP data</span>
             </div>
             {data?.businessEntities.length ? (
               <ul className="space-y-2.5">
                 {data.businessEntities.slice(0, 3).map((e, i) => (
-                  <li key={i} className="rounded-lg border border-slate-100 bg-slate-50/50 px-3 py-2.5">
+                  <li key={i} className="rounded-lg border border-line-soft bg-sunken/50 px-3 py-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-slate-800">{e.type}</span>
-                      <span className={clsx('text-[11px] font-semibold', e.completeness >= 80 ? 'text-emerald-600' : 'text-amber-600')}>
+                      <span className="text-xs font-semibold text-ink">{e.type}</span>
+                      <span className={clsx('text-xs font-semibold', e.completeness >= 80 ? 'text-success' : 'text-warn')}>
                         {e.completeness}% complete
                       </span>
                     </div>
-                    <dl className="mt-1.5 space-y-1 text-[11px]">
+                    <dl className="mt-1.5 space-y-1 text-xs">
                       <NapRow label="Name" value={e.nap.name} />
                       <NapRow label="Telephone" value={e.nap.telephone} />
                       <NapRow label="Address" value={e.nap.address} />
@@ -50,7 +51,7 @@ export function LocalSeoSection({ report }: { report: AuditReport }) {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-ink-3">
                 No LocalBusiness or Organization JSON-LD found.
                 {data?.jsonLd.length ? ` Found: ${[...new Set(data.jsonLd.flatMap((j) => j.types))].join(', ')}.` : ''}
               </p>
@@ -59,45 +60,45 @@ export function LocalSeoSection({ report }: { report: AuditReport }) {
 
           {/* In-page NAP + hreflang */}
           <div className="space-y-4">
-            <div className="rounded-xl border border-slate-200 p-4">
+            <div className="rounded-lg bg-sunken/50 p-4">
               <div className="mb-2 flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-                <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Contact signals in page content</span>
+                <Phone className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+                <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Contact signals in page content</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <Pill className={data?.napFoundInPage.hasPhone ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}>
+                <Pill className={data?.napFoundInPage.hasPhone ? 'bg-success-tint text-success' : 'bg-sunken text-ink-3'}>
                   phone {data?.napFoundInPage.hasPhone ? 'found' : 'missing'}
                 </Pill>
-                <Pill className={data?.napFoundInPage.hasAddress ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}>
+                <Pill className={data?.napFoundInPage.hasAddress ? 'bg-success-tint text-success' : 'bg-sunken text-ink-3'}>
                   address {data?.napFoundInPage.hasAddress ? 'found' : 'missing'}
                 </Pill>
-                <Pill className="bg-slate-100 text-slate-600">{data?.contactLinks.mailto.length ?? 0} mailto</Pill>
-                <Pill className="bg-slate-100 text-slate-600">{data?.contactLinks.tel.length ?? 0} tel</Pill>
+                <Pill className="bg-sunken text-ink-2">{data?.contactLinks.mailto.length ?? 0} mailto</Pill>
+                <Pill className="bg-sunken text-ink-2">{data?.contactLinks.tel.length ?? 0} tel</Pill>
               </div>
               {data?.napFoundInPage.phone.length ? (
-                <p className="mt-2 font-mono text-[11px] text-slate-600">{data.napFoundInPage.phone.slice(0, 3).join(' · ')}</p>
+                <p className="mt-2 font-mono text-xs text-ink-2">{data.napFoundInPage.phone.slice(0, 3).join(' · ')}</p>
               ) : null}
             </div>
 
-            <div className="rounded-xl border border-slate-200 p-4">
+            <div className="rounded-lg bg-sunken/50 p-4">
               <div className="mb-2 flex items-center gap-2">
-                <Languages className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-                <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">hreflang</span>
-                <Pill className="ml-auto bg-slate-100 text-slate-600">{data?.hreflang.count ?? 0} tag(s)</Pill>
+                <Languages className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+                <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">hreflang</span>
+                <Pill className="ml-auto bg-sunken text-ink-2">{data?.hreflang.count ?? 0} tag(s)</Pill>
               </div>
               {data?.hreflang.tags.length ? (
-                <ul className="space-y-1 text-[11px]">
+                <ul className="space-y-1 text-xs">
                   {data.hreflang.tags.slice(0, 6).map((t, i) => (
                     <li key={i} className="flex items-center gap-2">
-                      <span className="w-16 shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-center font-mono font-semibold text-slate-600">
+                      <span className="w-16 shrink-0 rounded bg-sunken px-1.5 py-0.5 text-center font-mono font-semibold text-ink-2">
                         {t.hreflang}
                       </span>
-                      <span className="truncate font-mono text-slate-500">{t.href}</span>
+                      <span className="truncate font-mono text-ink-3">{t.href}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-slate-500">No hreflang tags (single-language site).</p>
+                <p className="text-xs text-ink-3">No hreflang tags (single-language site).</p>
               )}
             </div>
           </div>
@@ -105,20 +106,20 @@ export function LocalSeoSection({ report }: { report: AuditReport }) {
 
         {/* JSON-LD inventory */}
         {data?.jsonLd.length ? (
-          <div className="rounded-xl border border-slate-200 p-4">
+          <div className="rounded-lg bg-sunken/50 p-4">
             <div className="mb-2 flex items-center gap-2">
-              <Code2 className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-              <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">JSON-LD blocks</span>
+              <Code2 className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+              <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">JSON-LD blocks</span>
             </div>
             <ul className="space-y-1 text-xs">
               {data.jsonLd.map((j) => (
                 <li key={j.index} className="flex items-center gap-2">
                   {j.valid ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-success" aria-hidden />
                   ) : (
-                    <Circle className="h-3.5 w-3.5 shrink-0 text-rose-500" aria-hidden />
+                    <Circle className="h-3.5 w-3.5 shrink-0 text-danger" aria-hidden />
                   )}
-                  <span className="font-mono text-[11px] text-slate-600">
+                  <span className="font-mono text-xs text-ink-2">
                     {j.valid ? j.types.join(', ') || '(no @type)' : `invalid: ${j.error}`}
                   </span>
                 </li>
@@ -136,8 +137,10 @@ export function LocalSeoSection({ report }: { report: AuditReport }) {
 function NapRow({ label, value }: { label: string; value: string | null | undefined }) {
   return (
     <div className="flex items-start gap-2">
-      <dt className="w-20 shrink-0 text-slate-400">{label}</dt>
-      <dd className={clsx('min-w-0 flex-1 break-words', value ? 'text-slate-700' : 'text-slate-400')}>{value ?? '—'}</dd>
+      <dt className="w-20 shrink-0 text-ink-3">{label}</dt>
+      <dd className={clsx('min-w-0 flex-1 break-words', value ? 'text-ink-2' : 'text-ink-3')}>{value ?? '—'}</dd>
     </div>
   );
 }
+
+export const LocalSeoSection = memo(LocalSeoSectionBase);

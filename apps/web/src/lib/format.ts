@@ -97,17 +97,21 @@ export const DATA_STATUS_LABEL: Record<DataStatus, { label: string; tone: 'ok' |
   error: { label: 'Module error', tone: 'warn' },
 };
 
+/**
+ * Score → colour. `text` is the AA-safe ink for labels; `hex` is the brighter
+ * fill for the gauge stroke and bars where it is a graphic, not text.
+ */
 export function scoreColor(score: number | null): { text: string; bg: string; ring: string; dot: string; hex: string } {
   if (score === null) {
-    return { text: 'text-slate-500', bg: 'bg-slate-100', ring: 'ring-slate-200', dot: 'bg-slate-400', hex: '#94a3b8' };
+    return { text: 'text-ink-3', bg: 'bg-sunken', ring: 'ring-line', dot: 'bg-ink-3', hex: '#94a3b8' };
   }
   if (score >= 70) {
-    return { text: 'text-emerald-600', bg: 'bg-emerald-50', ring: 'ring-emerald-200', dot: 'bg-emerald-500', hex: '#10B981' };
+    return { text: 'text-success', bg: 'bg-success-tint', ring: 'ring-success/30', dot: 'bg-success-fill', hex: '#047857' };
   }
   if (score >= 40) {
-    return { text: 'text-amber-600', bg: 'bg-amber-50', ring: 'ring-amber-200', dot: 'bg-amber-400', hex: '#F59E0B' };
+    return { text: 'text-warn', bg: 'bg-warn-tint', ring: 'ring-warn/30', dot: 'bg-warn-fill', hex: '#b45309' };
   }
-  return { text: 'text-rose-600', bg: 'bg-rose-50', ring: 'ring-rose-200', dot: 'bg-rose-500', hex: '#EF4444' };
+  return { text: 'text-danger', bg: 'bg-danger-tint', ring: 'ring-danger/30', dot: 'bg-danger-fill', hex: '#be123c' };
 }
 
 export function scoreBandLabel(score: number | null): string {
@@ -120,26 +124,26 @@ export function scoreBandLabel(score: number | null): string {
 export const STATUS_STYLE: Record<ItemStatus, { label: string; badge: string; dot: string; icon: string }> = {
   pass: {
     label: 'Pass',
-    badge: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-    dot: 'bg-emerald-500',
+    badge: 'bg-success-tint text-success ring-1 ring-success/30',
+    dot: 'bg-success-fill',
     icon: '✓',
   },
   warning: {
     label: 'Warning',
-    badge: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
-    dot: 'bg-amber-400',
+    badge: 'bg-warn-tint text-warn ring-1 ring-warn/30',
+    dot: 'bg-warn-fill',
     icon: '!',
   },
   error: {
     label: 'Error',
-    badge: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200',
-    dot: 'bg-rose-500',
+    badge: 'bg-danger-tint text-danger ring-1 ring-danger/30',
+    dot: 'bg-danger-fill',
     icon: '×',
   },
   not_configured: {
     label: 'Not configured',
-    badge: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-    dot: 'bg-slate-400',
+    badge: 'bg-sunken text-ink-2 ring-1 ring-line',
+    dot: 'bg-ink-3',
     icon: '–',
   },
 };

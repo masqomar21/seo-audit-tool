@@ -77,15 +77,15 @@ export function HomePageClient() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f6f7f9]">
+    <div className="min-h-screen bg-canvas">
       {/* Header */}
-      <header className="border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3.5 sm:px-6">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#10B981] to-[#059669] text-sm font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-success text-sm font-bold text-white">
             S
           </span>
-          <span className="text-sm font-bold tracking-tight text-slate-900">SEO Audit Tool</span>
-          <span className="ml-auto rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
+          <span className="text-sm font-bold tracking-tight text-ink">SEO Audit Tool</span>
+          <span className="ml-auto rounded-full bg-sunken px-2.5 py-1 text-xs font-medium text-ink-3">
             12-module technical audit
           </span>
         </div>
@@ -94,21 +94,21 @@ export function HomePageClient() {
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         {/* Hero */}
         <section className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-success">
+            <span className="h-1.5 w-1.5 rounded-full bg-success-fill" aria-hidden />
             Async worker · no request timeouts
-          </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Run a complete <span className="text-[#10B981]">SEO audit</span> in seconds
+          </p>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Run a complete <span className="text-success">SEO audit</span> in seconds
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-2 sm:text-base">
             Enter any domain. We crawl the page, inspect robots.txt and sitemaps, validate structured data, measure
             Core Web Vitals and scan accessibility — then rank every fix by impact.
           </p>
 
           <form onSubmit={submit} className="mx-auto mt-7 flex max-w-xl flex-col gap-2 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-3" aria-hidden />
               <input
                 type="text"
                 inputMode="url"
@@ -118,13 +118,13 @@ export function HomePageClient() {
                 disabled={submitting}
                 placeholder="example.com or https://example.com/page"
                 aria-label="Domain or URL to audit"
-                className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pr-3.5 pl-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100 focus:outline-none disabled:bg-slate-50"
+                className="w-full rounded-lg border border-line bg-surface py-2.5 pr-3.5 pl-10 text-base text-ink placeholder:text-ink-3 sm:text-sm focus:border-accent focus:ring-2 focus:ring-accent/25 focus:outline-none disabled:bg-sunken"
               />
             </div>
             <button
               type="submit"
               disabled={submitting || !url.trim()}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#A78BFA] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8B5CF6] focus:ring-2 focus:ring-violet-300 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>
@@ -140,12 +140,12 @@ export function HomePageClient() {
             </button>
           </form>
           {error ? (
-            <p className="mx-auto mt-3 flex max-w-xl items-start gap-2 rounded-lg bg-rose-50 px-3 py-2 text-left text-xs text-rose-700 ring-1 ring-rose-200">
+            <p className="mx-auto mt-3 flex max-w-xl items-start gap-2 rounded-lg bg-danger-tint px-3 py-2 text-left text-xs text-danger ring-1 ring-danger/30">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
               {error}
             </p>
           ) : null}
-          <p className="mt-3 text-[11px] text-slate-400">
+          <p className="mt-3 text-xs text-ink-3">
             Public sites only — private and internal IP ranges are blocked by default.
           </p>
         </section>
@@ -154,8 +154,8 @@ export function HomePageClient() {
         {recent.length > 0 ? (
           <section className="mt-10">
             <div className="mb-3 flex items-center gap-2">
-              <History className="h-4 w-4 text-slate-400" aria-hidden />
-              <h2 className="text-sm font-semibold tracking-tight text-slate-900">Recent audits</h2>
+              <History className="h-4 w-4 text-ink-3" aria-hidden />
+              <h2 className="text-sm font-semibold tracking-tight text-ink">Recent audits</h2>
             </div>
             <ul className="grid gap-2 sm:grid-cols-2">
               {recent.map((item) => {
@@ -163,20 +163,20 @@ export function HomePageClient() {
                 return (
                   <li key={item.id}>
                     <Link
-                      href={item.status === 'completed' ? `/report/${item.id}` : `/report/${item.id}`}
-                      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-slate-300 hover:bg-slate-50/60"
+                      href={`/report/${item.id}`}
+                      className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-line hover:bg-sunken/60"
                     >
                       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${colors.bg} ${colors.text} ring-1 ${colors.ring}`}>
                         {item.score === null ? '—' : item.score}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-slate-800">{item.domain ?? item.url}</span>
-                        <span className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-400">
+                        <span className="block truncate text-sm font-medium text-ink">{item.domain ?? item.url}</span>
+                        <span className="mt-0.5 flex items-center gap-1 text-xs text-ink-3">
                           <Clock className="h-3 w-3" aria-hidden />
                           {formatDate(item.createdAt)} · {item.status}
                         </span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-slate-300" aria-hidden />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-ink-3" aria-hidden />
                     </Link>
                   </li>
                 );
@@ -188,28 +188,28 @@ export function HomePageClient() {
         {/* Modules */}
         <section className="mt-12">
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="text-sm font-semibold tracking-tight text-slate-900">What gets checked</h2>
-            <span className="text-[11px] text-slate-400">Rules-driven · editable without code changes</span>
+            <h2 className="text-sm font-semibold tracking-tight text-ink">What gets checked</h2>
+            <span className="text-xs text-ink-3">Rules-driven · editable without code changes</span>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((m) => {
               const Icon = m.icon;
               return (
-                <li key={m.title} className="rounded-xl border border-slate-200 bg-white p-4">
+                <li key={m.title} className="rounded-xl border border-line bg-surface p-4">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-50 text-slate-600 ring-1 ring-slate-200">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sunken text-ink-2 ring-1 ring-line">
                       <Icon className="h-3.5 w-3.5" aria-hidden />
                     </span>
-                    <span className="text-sm font-semibold text-slate-800">{m.title}</span>
+                    <span className="text-sm font-semibold text-ink">{m.title}</span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-500">{m.body}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-3">{m.body}</p>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        <footer className="mt-12 border-t border-slate-200 pt-5 text-center text-[11px] text-slate-400">
+        <footer className="mt-12 border-t border-line pt-5 text-center text-xs text-ink-3">
           Scores are weighted across 9 measurable modules. Modules without real data (e.g. unconfigured PageSpeed API)
           are excluded from the overall score and labelled transparently.
         </footer>

@@ -94,7 +94,7 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
         action={
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#A78BFA] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8B5CF6]"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             New audit
@@ -107,7 +107,7 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
   if (phase.kind === 'failed') {
     return (
       <CenteredCard
-        icon={<AlertTriangle className="h-5 w-5 text-rose-500" />}
+        icon={<AlertTriangle className="h-5 w-5 text-danger" />}
         title="Audit failed"
         body={phase.message}
         action={
@@ -115,13 +115,13 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
             <button
               type="button"
               onClick={() => router.refresh()}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-2 hover:bg-sunken"
             >
               Retry
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#A78BFA] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8B5CF6]"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
             >
               New audit
             </Link>
@@ -134,17 +134,17 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
   // Loading / pending
   const pending = phase.kind === 'pending' ? phase : null;
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] px-4 py-12">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <div className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
+      <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600 ring-1 ring-violet-200">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-tint text-accent ring-1 ring-accent/25">
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
           </span>
           <div>
-            <h1 className="text-base font-semibold tracking-tight text-slate-900">
+            <h1 className="text-base font-semibold tracking-tight text-ink">
               {pending ? 'Running SEO audit' : 'Loading report'}
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-3">
               {pending ? `Audit ${auditId.slice(0, 8)} · ${pending.status}` : 'Fetching the completed report…'}
             </p>
           </div>
@@ -153,19 +153,19 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
         {pending ? (
           <>
             <div className="mt-5">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+              <div className="flex items-center justify-between text-xs font-medium text-ink-3">
                 <span className="truncate pr-2">{pending.currentModule ? `Module: ${pending.currentModule}` : pending.message}</span>
                 <span className="tabular-nums">{Math.round(pending.progress)}%</span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-sunken">
                 <div
-                  className="h-full rounded-full bg-[#A78BFA] transition-[width] duration-500 ease-out"
+                  className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out"
                   style={{ width: `${Math.max(2, pending.progress)}%` }}
                 />
               </div>
             </div>
 
-            <ul className="mt-5 grid grid-cols-2 gap-1.5 text-[11px]">
+            <ul className="mt-5 grid grid-cols-2 gap-1.5 text-xs">
               {MODULE_MENU.filter((m) => m.id !== 'summary').map((m) => {
                 const current = pending.currentModule === m.id;
                 return (
@@ -173,11 +173,11 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
                     key={m.id}
                     className={
                       current
-                        ? 'flex items-center gap-1.5 rounded-lg bg-violet-50 px-2 py-1.5 font-medium text-violet-700 ring-1 ring-violet-200'
-                        : 'flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1.5 text-slate-500'
+                        ? 'flex items-center gap-1.5 rounded-lg bg-accent-tint px-2 py-1.5 font-medium text-accent-ink ring-1 ring-accent/25'
+                        : 'flex items-center gap-1.5 rounded-lg bg-sunken px-2 py-1.5 text-ink-3'
                     }
                   >
-                    <span className={current ? 'h-1.5 w-1.5 animate-pulse rounded-full bg-violet-500' : 'h-1.5 w-1.5 rounded-full bg-slate-300'} />
+                    <span className={current ? 'h-1.5 w-1.5 animate-pulse rounded-full bg-accent' : 'h-1.5 w-1.5 rounded-full bg-line'} />
                     <span className="truncate">{m.label}</span>
                   </li>
                 );
@@ -185,12 +185,12 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
             </ul>
           </>
         ) : (
-          <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full w-1/3 animate-pulse rounded-full bg-slate-300" />
+          <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-sunken">
+            <div className="h-full w-1/3 animate-pulse rounded-full bg-line" />
           </div>
         )}
 
-        <p className="mt-5 text-[11px] leading-relaxed text-slate-400">
+        <p className="mt-5 text-xs leading-relaxed text-ink-3">
           Audits run asynchronously in a background worker (crawl, DNS/SSL, PageSpeed and headless accessibility scan).
           This page updates automatically via server-sent events and falls back to polling if the stream drops.
         </p>
@@ -211,13 +211,13 @@ function CenteredCard({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-slate-600 ring-1 ring-slate-200">
+    <div className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-sunken text-ink-2 ring-1 ring-line">
           {icon}
         </span>
-        <h1 className="mt-4 text-base font-semibold tracking-tight text-slate-900">{title}</h1>
-        <p className="mt-1 text-sm leading-relaxed text-slate-500">{body}</p>
+        <h1 className="mt-4 text-base font-semibold tracking-tight text-ink">{title}</h1>
+        <p className="mt-1 text-sm leading-relaxed text-ink-3">{body}</p>
         {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
       </div>
     </div>

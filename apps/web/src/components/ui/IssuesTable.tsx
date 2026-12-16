@@ -5,7 +5,7 @@ import { ChevronDown, ChevronRight, Search, SlidersHorizontal } from 'lucide-rea
 import clsx from 'clsx';
 import type { AuditItem, ItemStatus } from '@/lib/format';
 import { STATUS_STYLE } from '@/lib/format';
-import { StatusBadge } from '@/components/ui/primitives';
+import { EmptyState, StatusBadge } from '@/components/ui/primitives';
 
 type FilterValue = 'all' | 'error' | 'warning' | 'pass' | 'not_configured';
 
@@ -85,7 +85,7 @@ export function IssuesTable({
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           {filterable ? (
             <div className="flex flex-wrap items-center gap-1.5">
-              <SlidersHorizontal className="mr-1 h-3.5 w-3.5 text-slate-400" aria-hidden />
+              <SlidersHorizontal className="mr-1 h-3.5 w-3.5 text-ink-3" aria-hidden />
               {FILTERS.map((f) => {
                 const active = filter === f.value;
                 const count = counts[f.value];
@@ -95,18 +95,18 @@ export function IssuesTable({
                     type="button"
                     onClick={() => setFilter(f.value)}
                     className={clsx(
-                      'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors',
+                      'inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors',
                       active
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                        ? 'bg-ink text-white'
+                        : 'bg-sunken text-ink-2 hover:bg-sunken',
                     )}
                     aria-pressed={active}
                   >
                     {f.label}
                     <span
                       className={clsx(
-                        'rounded-full px-1.5 text-[10px] tabular-nums',
-                        active ? 'bg-white/20 text-white' : 'bg-white text-slate-500',
+                        'rounded-full px-1.5 text-[11px] tabular-nums',
+                        active ? 'bg-surface/20 text-white' : 'bg-surface text-ink-3',
                       )}
                     >
                       {count}
@@ -120,14 +120,14 @@ export function IssuesTable({
           )}
           {searchable ? (
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" aria-hidden />
+              <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-3" aria-hidden />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search checks…"
                 aria-label="Search checks"
-                className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-2.5 pl-8 text-sm text-slate-700 placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100 focus:outline-none"
+                className="w-full rounded-lg border border-line bg-surface py-1.5 pr-2.5 pl-8 text-base text-ink-2 placeholder:text-ink-3 sm:text-sm focus:border-accent focus:ring-2 focus:ring-accent/25 focus:outline-none"
               />
             </div>
           ) : null}
@@ -135,14 +135,17 @@ export function IssuesTable({
       )}
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8 text-center text-sm text-slate-500">
-          {items.length === 0 ? emptyMessage : 'No checks match the current filter.'}
-        </div>
+        <EmptyState message={items.length === 0 ? emptyMessage : 'No checks match the current filter.'} />
       ) : (
-        <div className="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+        <div
+          className="scroll-slim overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Audit checks table"
+        >
           <table className="w-full border-collapse text-left text-sm md:min-w-[520px]">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+              <tr className="border-b border-line bg-sunken/80 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">
                 <th className="w-8 px-2 py-2.5" aria-label="Expand" />
                 <th className="px-3 py-2.5">Check</th>
                 <th className="hidden px-3 py-2.5 md:table-cell">Finding</th>
@@ -182,17 +185,18 @@ function ItemRows({
   compact: boolean;
 }) {
   const hasDetail = Boolean(item.recommendation || item.details || item.evidence);
+  const detailId = `check-detail-${item.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   return (
     <>
       <tr
         onClick={hasDetail ? onToggle : undefined}
         className={clsx(
-          'border-b border-slate-100 align-top transition-colors last:border-b-0',
-          hasDetail && 'cursor-pointer hover:bg-slate-50/70',
-          isOpen && 'bg-slate-50/70',
+          'border-b border-line-soft align-top transition-colors last:border-b-0',
+          hasDetail && 'cursor-pointer hover:bg-sunken/70',
+          isOpen && 'bg-sunken/70',
         )}
       >
-        <td className="px-2 py-3 text-slate-400">
+        <td className="px-2 py-3 text-ink-3">
           {hasDetail ? (
             isOpen ? (
               <ChevronDown className="h-4 w-4" aria-hidden />
@@ -204,14 +208,29 @@ function ItemRows({
           )}
         </td>
         <td className="px-3 py-3">
-          <div className="font-medium text-slate-800">{item.label}</div>
-          {compact ? (
-            <div className="mt-0.5 line-clamp-2 text-xs text-slate-500">{item.message}</div>
+          {hasDetail ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggle();
+              }}
+              aria-expanded={isOpen}
+              aria-controls={detailId}
+              className="flex min-h-6 w-full items-center rounded-md text-left font-medium text-ink hover:text-ink"
+            >
+              {item.label}
+            </button>
           ) : (
-            <div className="mt-0.5 hidden text-xs text-slate-500 lg:block">{item.id}</div>
+            <div className="font-medium text-ink">{item.label}</div>
+          )}
+          {compact ? (
+            <div className="mt-0.5 line-clamp-2 text-xs text-ink-3">{item.message}</div>
+          ) : (
+            <div className="mt-0.5 hidden text-xs text-ink-3 lg:block">{item.id}</div>
           )}
         </td>
-        <td className="hidden max-w-md px-3 py-3 text-slate-600 md:table-cell">
+        <td className="hidden max-w-md px-3 py-3 text-ink-2 md:table-cell">
           <p className="line-clamp-2 text-[13px] leading-relaxed">{item.message}</p>
         </td>
         <td className="px-3 py-3 text-right">
@@ -219,33 +238,33 @@ function ItemRows({
         </td>
       </tr>
       {isOpen ? (
-        <tr className="border-b border-slate-100 bg-slate-50/40 last:border-b-0">
+        <tr className="border-b border-line-soft bg-sunken/40 last:border-b-0">
           <td colSpan={4} className="px-4 py-3 sm:px-5">
-            <div className="space-y-3 text-sm">
+            <div id={detailId} className="space-y-3 text-sm">
               <div>
-                <div className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Finding</div>
-                <p className="mt-1 leading-relaxed text-slate-700">{item.message}</p>
+                <div className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Finding</div>
+                <p className="mt-1 leading-relaxed text-ink-2">{item.message}</p>
               </div>
               {item.recommendation ? (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 px-3 py-2.5">
-                  <div className="text-[11px] font-semibold tracking-wide text-emerald-700 uppercase">How to fix</div>
-                  <p className="mt-1 leading-relaxed text-emerald-900">{item.recommendation}</p>
+                <div className="rounded-lg border border-success/30 bg-success-tint/60 px-3 py-2.5">
+                  <div className="text-[11px] font-semibold tracking-wide text-success uppercase">How to fix</div>
+                  <p className="mt-1 leading-relaxed text-success">{item.recommendation}</p>
                 </div>
               ) : null}
               {item.evidence ? (
                 <div>
-                  <div className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Evidence</div>
-                  <code className="mt-1 block overflow-x-auto rounded-lg bg-slate-900 px-3 py-2 text-xs text-slate-100">
+                  <div className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Evidence</div>
+                  <code className="mt-1 block overflow-x-auto rounded-lg bg-ink px-3 py-2 text-xs text-surface">
                     {item.evidence}
                   </code>
                 </div>
               ) : null}
               {item.details ? (
                 <details className="group">
-                  <summary className="cursor-pointer text-xs font-medium text-slate-500 hover:text-slate-700">
+                  <summary className="cursor-pointer text-xs font-medium text-ink-3 hover:text-ink-2">
                     Raw details (JSON)
                   </summary>
-                  <pre className="scroll-slim mt-2 max-h-72 overflow-auto rounded-lg bg-slate-900 px-3 py-2.5 text-[11px] leading-relaxed text-slate-100">
+                  <pre className="scroll-slim mt-2 max-h-72 overflow-auto rounded-lg bg-ink px-3 py-2.5 text-xs leading-relaxed text-surface">
                     {renderDetails(item.details)}
                   </pre>
                 </details>

@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import clsx from 'clsx';
 import {
+  ArrowUp,
   Download,
   FileText,
   Menu,
-  RefreshCw,
   ExternalLink,
   Clock,
   CheckCircle2,
@@ -89,7 +89,9 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
     const targetId = id === 'socialResults' ? 'socialResults' : id;
     const el = document.getElementById(`section-${targetId}`);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const prefersReduced =
+        typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
       setActiveSection(id);
     }
   }, []);
@@ -205,7 +207,9 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
                 setReport(full);
                 setActiveSection('summary');
                 setProgress({ active: false, progress: 100, message: '', currentModule: null, error: null });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const reduce =
+                  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
                 router.replace(`/report/${full.id}`, { scroll: false });
               } else {
                 setProgress({ active: false, progress: 100, message: '', currentModule: null, error: 'Report not available yet.' });
@@ -240,34 +244,36 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
 
   useEffect(() => () => unsubscribeRef.current?.(), []);
 
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
   const colors = scoreColor(report.score);
 
   return (
-    <div className="min-h-screen bg-[#f6f7f9]">
+    <div className="min-h-screen bg-canvas">
       {/* Top bar */}
-      <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="no-print sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1500px] items-center gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-2 lg:hidden"
             aria-label="Open report navigation"
           >
             <Menu className="h-4.5 w-4.5" />
           </button>
 
           <a href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#10B981] to-[#059669] text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-success text-sm font-bold text-white">
               S
             </span>
-            <span className="hidden text-sm font-bold tracking-tight text-slate-900 sm:block">SEO Audit Tool</span>
+            <span className="hidden text-sm font-bold tracking-tight text-ink sm:block">SEO Audit Tool</span>
           </a>
 
           <div className="ml-auto flex items-center gap-2">
             <button
               type="button"
               onClick={exportJson}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-sunken"
             >
               <Download className="h-3.5 w-3.5" aria-hidden />
               <span className="hidden sm:inline">Export JSON</span>
@@ -277,7 +283,7 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
               type="button"
               onClick={exportPdf}
               disabled={exportingPdf}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-ink-2 disabled:opacity-60"
             >
               {exportingPdf ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <FileText className="h-3.5 w-3.5" aria-hidden />}
               <span className="hidden sm:inline">Export PDF</span>
@@ -295,29 +301,29 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
           onCheckSite={handleCheckSite}
           progress={progress}
           mobileOpen={mobileOpen}
-          onCloseMobile={() => setMobileOpen(false)}
+          onCloseMobile={closeMobile}
         />
 
         {/* Main content ~75% */}
         <div ref={contentRef} className="min-w-0 flex-1 overflow-x-hidden lg:w-3/4">
           {/* Domain header */}
-          <div className="no-print mb-5 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-6">
+          <div className="no-print mb-5 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-6">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                <h1 className="truncate text-xl font-bold tracking-tight text-ink sm:text-2xl">
                   {report.domain}
                 </h1>
                 <a
                   href={report.finalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium text-violet-600 hover:bg-violet-50"
+                  className="inline-flex min-h-6 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium text-accent-ink hover:bg-accent-tint"
                 >
                   Visit <ExternalLink className="h-3 w-3" aria-hidden />
                 </a>
               </div>
-              <p className="mt-1 truncate text-xs text-slate-500">{truncate(report.finalUrl, 90)}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+              <p className="mt-1 truncate text-xs text-ink-3">{truncate(report.finalUrl, 90)}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-3">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3 w-3" aria-hidden />
                   {formatDate(report.completedAt ?? report.createdAt)}
@@ -326,9 +332,9 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
                 <span>Rules v{report.meta.rulesVersion}</span>
                 <span className="inline-flex items-center gap-1">
                   {report.topPriorities.filter((p) => p.severity === 'error').length > 0 ? (
-                    <XCircle className="h-3 w-3 text-rose-500" aria-hidden />
+                    <XCircle className="h-3 w-3 text-danger" aria-hidden />
                   ) : (
-                    <CheckCircle2 className="h-3 w-3 text-emerald-500" aria-hidden />
+                    <CheckCircle2 className="h-3 w-3 text-success" aria-hidden />
                   )}
                   {report.topPriorities.length} priority issue(s)
                 </span>
@@ -337,39 +343,59 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
 
             <div className="flex items-center gap-3">
               <div className={clsx('flex flex-col items-end')}>
-                <span className="text-[10px] font-semibold tracking-wide text-slate-400 uppercase">Overall score</span>
+                <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Overall score</span>
                 <span className={clsx('text-2xl font-bold tabular-nums', colors.text)}>
                   {report.score === null ? '—' : report.score}
-                  <span className="text-sm font-medium text-slate-400">/100</span>
+                  <span className="text-sm font-medium text-ink-3">/100</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('summary')}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50"
-                title="Refresh view"
-                aria-label="Refresh view"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-2 hover:bg-sunken"
+                title="Back to summary"
+                aria-label="Back to summary"
               >
-                <RefreshCw className="h-4 w-4" />
+                <ArrowUp className="h-4 w-4" aria-hidden />
               </button>
             </div>
           </div>
 
           <div className="space-y-5">
             <SummarySection report={report} onJumpTo={navigate} />
-            <DomainAnalyticsSection report={report} />
-            <SeoSocialSection report={report} />
-            <SiteComplianceSection report={report} />
-            <LinksSection report={report} />
-            <PageSpeedSection report={report} />
-            <LocalSeoSection report={report} />
-            <TechnologySection report={report} />
-            <SeoStrategySection report={report} />
-            <KeywordsRankingsSection report={report} />
-            <AccessibilitySection report={report} />
+            <div className="defer-paint">
+              <DomainAnalyticsSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <SeoSocialSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <SiteComplianceSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <LinksSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <PageSpeedSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <LocalSeoSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <TechnologySection report={report} />
+            </div>
+            <div className="defer-paint">
+              <SeoStrategySection report={report} />
+            </div>
+            <div className="defer-paint">
+              <KeywordsRankingsSection report={report} />
+            </div>
+            <div className="defer-paint">
+              <AccessibilitySection report={report} />
+            </div>
           </div>
 
-          <footer className="no-print mt-8 pb-4 text-center text-[11px] text-slate-400">
+          <footer className="no-print mt-8 pb-4 text-center text-xs text-ink-3">
             Audit ID {report.id} · Engine v{report.meta.engineVersion} · {report.scoring.formula}
           </footer>
         </div>

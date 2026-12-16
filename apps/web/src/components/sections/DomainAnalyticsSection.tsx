@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { Globe2, Server, ShieldCheck, Network, Database, BarChart3, MapPin } from 'lucide-react';
 import clsx from 'clsx';
 import type { AuditReport } from '@/lib/format';
@@ -7,7 +8,7 @@ import { formatDate } from '@/lib/format';
 import { Card, SectionHeader, DataSourceBadge, Pill } from '@/components/ui/primitives';
 import { IssuesTable } from '@/components/ui/IssuesTable';
 
-export function DomainAnalyticsSection({ report }: { report: AuditReport }) {
+function DomainAnalyticsSectionBase({ report }: { report: AuditReport }) {
   const mod = report.modules.domainAnalytics;
   const data = mod.data;
   const ssl = data?.ssl;
@@ -23,17 +24,17 @@ export function DomainAnalyticsSection({ report }: { report: AuditReport }) {
       <div className="space-y-5 p-5 sm:p-6">
         {/* Domain facts */}
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 px-3.5 py-2.5">
-            <div className="text-[11px] font-medium tracking-wide text-slate-500 uppercase">Domain</div>
-            <div className="mt-0.5 truncate font-mono text-sm font-semibold text-slate-900">{data?.domain ?? report.domain}</div>
+          <div className="rounded-lg bg-sunken/50 px-3.5 py-2.5">
+            <div className="text-[11px] font-medium tracking-wide text-ink-3 uppercase">Domain</div>
+            <div className="mt-0.5 truncate font-mono text-sm font-semibold text-ink">{data?.domain ?? report.domain}</div>
           </div>
-          <div className="rounded-xl border border-slate-200 px-3.5 py-2.5">
-            <div className="text-[11px] font-medium tracking-wide text-slate-500 uppercase">Registrable domain</div>
-            <div className="mt-0.5 truncate font-mono text-sm font-semibold text-slate-900">{data?.registrableDomain ?? '—'}</div>
+          <div className="rounded-lg bg-sunken/50 px-3.5 py-2.5">
+            <div className="text-[11px] font-medium tracking-wide text-ink-3 uppercase">Registrable domain</div>
+            <div className="mt-0.5 truncate font-mono text-sm font-semibold text-ink">{data?.registrableDomain ?? '—'}</div>
           </div>
-          <div className="rounded-xl border border-slate-200 px-3.5 py-2.5">
-            <div className="text-[11px] font-medium tracking-wide text-slate-500 uppercase">Subdomain</div>
-            <div className="mt-0.5 truncate font-mono text-sm font-semibold text-slate-900">
+          <div className="rounded-lg bg-sunken/50 px-3.5 py-2.5">
+            <div className="text-[11px] font-medium tracking-wide text-ink-3 uppercase">Subdomain</div>
+            <div className="mt-0.5 truncate font-mono text-sm font-semibold text-ink">
               {data?.isSubdomain ? data.subdomain : 'root'}
             </div>
           </div>
@@ -41,37 +42,44 @@ export function DomainAnalyticsSection({ report }: { report: AuditReport }) {
 
         <div className="grid gap-4 lg:grid-cols-2">
           {/* DNS */}
-          <div className="rounded-xl border border-slate-200 p-4">
+          <div className="rounded-lg bg-sunken/50 p-4">
             <div className="mb-2.5 flex items-center gap-2">
-              <Network className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-              <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">DNS records</span>
-              <Pill className="ml-auto bg-slate-100 text-slate-600">{data?.dns.records.length ?? 0}</Pill>
+              <Network className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+              <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">DNS records</span>
+              <Pill className="ml-auto bg-sunken text-ink-2">{data?.dns.records.length ?? 0}</Pill>
             </div>
             {data?.dns.records.length ? (
-              <ul className="scroll-slim max-h-52 space-y-1.5 overflow-y-auto text-xs">
-                {data.dns.records.map((r, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="w-12 shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-center font-mono text-[10px] font-bold text-slate-600">
-                      {r.type}
-                    </span>
-                    <span className="break-all font-mono text-[11px] text-slate-700">{r.value}</span>
-                  </li>
-                ))}
-              </ul>
+              <div
+                className="scroll-slim max-h-52 overflow-y-auto"
+                tabIndex={0}
+                role="region"
+                aria-label="DNS records"
+              >
+                <ul className="space-y-1.5 text-xs">
+                  {data.dns.records.map((r, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="w-12 shrink-0 rounded bg-sunken px-1.5 py-0.5 text-center font-mono text-xs font-bold text-ink-2">
+                        {r.type}
+                      </span>
+                      <span className="break-all font-mono text-xs text-ink-2">{r.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : (
-              <p className="text-sm text-slate-500">{data?.dns.error ?? 'No DNS records resolved.'}</p>
+              <p className="text-sm text-ink-3">{data?.dns.error ?? 'No DNS records resolved.'}</p>
             )}
           </div>
 
           {/* SSL */}
-          <div className="rounded-xl border border-slate-200 p-4">
+          <div className="rounded-lg bg-sunken/50 p-4">
             <div className="mb-2.5 flex items-center gap-2">
-              <ShieldCheck className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-              <span className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">SSL / TLS certificate</span>
+              <ShieldCheck className="h-3.5 w-3.5 text-ink-3" aria-hidden />
+              <span className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">SSL / TLS certificate</span>
               <Pill
                 className={clsx(
                   'ml-auto',
-                  ssl?.valid ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700',
+                  ssl?.valid ? 'bg-success-tint text-success' : 'bg-danger-tint text-danger',
                 )}
               >
                 {ssl?.valid ? 'valid' : 'invalid'}
@@ -114,7 +122,7 @@ export function DomainAnalyticsSection({ report }: { report: AuditReport }) {
           />
         </div>
 
-        <p className="flex items-start gap-2 rounded-lg bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+        <p className="flex items-start gap-2 rounded-lg bg-sunken px-3 py-2 text-xs leading-relaxed text-ink-3 [overflow-wrap:anywhere]">
           <Server className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           Domain Analytics is an informational module and does not contribute to the overall score. External
           adapters report <code className="mx-1 font-mono">not_configured</code> when their API keys are absent.
@@ -129,11 +137,11 @@ export function DomainAnalyticsSection({ report }: { report: AuditReport }) {
 function Row({ label, value, tone }: { label: string; value: string; tone?: 'ok' | 'warn' }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <dt className="text-slate-500">{label}</dt>
+      <dt className="text-ink-3">{label}</dt>
       <dd
         className={clsx(
           'truncate text-right font-medium',
-          tone === 'ok' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : 'text-slate-800',
+          tone === 'ok' ? 'text-success' : tone === 'warn' ? 'text-warn' : 'text-ink',
         )}
       >
         {value}
@@ -154,13 +162,15 @@ function AdapterCard({
   message: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 p-3.5">
+    <div className="rounded-lg bg-sunken/50 p-3.5">
       <div className="flex items-center gap-2">
         {icon}
-        <span className="text-xs font-semibold text-slate-800">{title}</span>
+        <span className="text-xs font-semibold text-ink">{title}</span>
         <DataSourceBadge status={status} className="ml-auto" />
       </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{message}</p>
+      <p className="mt-2 text-xs leading-relaxed text-ink-3">{message}</p>
     </div>
   );
 }
+
+export const DomainAnalyticsSection = memo(DomainAnalyticsSectionBase);
