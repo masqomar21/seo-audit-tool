@@ -1,0 +1,344 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-01-15",
+  "description": "Centralized SEO rules for the audit engine. Edit thresholds here — no core logic changes required.",
+  "crawler": {
+    "userAgent": "SEOAuditBot/1.0 (+https://github.com/seo-audit-tool; audit-bot) Node.js",
+    "userAgentToken": "SEOAuditBot",
+    "requestTimeoutMs": 10000,
+    "maxRedirects": 5,
+    "maxHtmlBytes": 3145728,
+    "maxLinkChecks": 60,
+    "linkCheckConcurrency": 5,
+    "sitemapSampleSize": 5,
+    "sitemapMaxUrlsParsed": 5000,
+    "maxSitemapIndexChildren": 5,
+    "minRequestDelayMs": 0,
+    "acceptLanguage": "en-US,en;q=0.9,id;q=0.8"
+  },
+  "security": {
+    "allowInternalTargetsEnv": "ALLOW_INTERNAL_TARGETS",
+    "blockedHostnames": [
+      "localhost",
+      "localhost.localdomain",
+      "ip6-localhost",
+      "ip6-loopback",
+      "metadata.google.internal",
+      "metadata.goog",
+      "instance-data",
+      "kubernetes.default",
+      "kubernetes.default.svc"
+    ],
+    "blockedHostnameSuffixes": [".local", ".internal", ".localhost", ".home.arpa", ".lan"],
+    "blockedCidrs": [
+      "0.0.0.0/8",
+      "10.0.0.0/8",
+      "100.64.0.0/10",
+      "127.0.0.0/8",
+      "169.254.0.0/16",
+      "172.16.0.0/12",
+      "192.0.0.0/24",
+      "192.0.2.0/24",
+      "192.168.0.0/16",
+      "198.18.0.0/15",
+      "198.51.100.0/24",
+      "203.0.113.0/24",
+      "224.0.0.0/4",
+      "240.0.0.0/4",
+      "::/128",
+      "::1/128",
+      "fc00::/7",
+      "fe80::/10",
+      "ff00::/8"
+    ],
+    "blockedPorts": [22, 23, 25, 53, 110, 143, 445, 993, 995, 3306, 5432, 6379, 11211, 27017]
+  },
+  "scoring": {
+    "weights": {
+      "summary": 0,
+      "domainAnalytics": 0,
+      "seoAnalysis": 20,
+      "siteCompliance": 20,
+      "links": 10,
+      "pageSpeed": 20,
+      "socialResults": 5,
+      "localSeo": 5,
+      "technology": 5,
+      "seoStrategy": 5,
+      "keywordsRankings": 0,
+      "accessibility": 10
+    },
+    "statusPoints": {
+      "pass": 1,
+      "warning": 0.5,
+      "error": 0,
+      "not_configured": null
+    },
+    "bands": {
+      "good": 70,
+      "needsImprovement": 40
+    },
+    "topPrioritiesLimit": 5
+  },
+  "seoAnalysis": {
+    "title": {
+      "required": true,
+      "minLength": 30,
+      "maxLength": 60,
+      "warningBelow": 30,
+      "warningAbove": 60,
+      "weight": 3
+    },
+    "metaDescription": {
+      "required": true,
+      "minLength": 120,
+      "maxLength": 160,
+      "weight": 2
+    },
+    "canonical": {
+      "required": true,
+      "mustBeAbsolute": true,
+      "mustMatchOrigin": false,
+      "weight": 2
+    },
+    "htmlLang": {
+      "required": true,
+      "weight": 1
+    },
+    "viewport": {
+      "required": true,
+      "weight": 1
+    },
+    "headings": {
+      "exactlyOneH1": true,
+      "minH1": 1,
+      "maxH1": 1,
+      "maxDepth": 4,
+      "allowSkippedLevels": false,
+      "weight": 2
+    },
+    "thinContent": {
+      "minWords": 300,
+      "weight": 2
+    },
+    "keywordConsistency": {
+      "enabled": true,
+      "minOccurrences": 2,
+      "minWordLength": 3,
+      "stopWords": [
+        "the", "and", "for", "with", "that", "this", "from", "your", "have", "will",
+        "are", "was", "were", "not", "but", "you", "all", "can", "has", "had", "our",
+        "yang", "dan", "untuk", "dengan", "dari", "pada", "ini", "itu", "akan", "tidak",
+        "dalam", "adalah", "atau", "juga", "ke", "di", "dari", "sebagai", "oleh", "kami"
+      ],
+      "weight": 1
+    },
+    "imageAlt": {
+      "required": true,
+      "weight": 2
+    }
+  },
+  "siteCompliance": {
+    "https": {
+      "required": true,
+      "weight": 3
+    },
+    "redirectChain": {
+      "maxHops": 2,
+      "weight": 2
+    },
+    "robotsTxt": {
+      "required": true,
+      "expectStatus": 200,
+      "requiredUserAgents": ["*", "Googlebot"],
+      "aiBots": ["GPTBot", "Google-Extended", "CCBot", "ClaudeBot", "PerplexityBot", "anthropic-ai"],
+      "weight": 3
+    },
+    "sitemap": {
+      "required": true,
+      "expectStatus": 200,
+      "requireUrlset": true,
+      "weight": 3
+    },
+    "metaRobots": {
+      "forbidNoindex": true,
+      "forbidNofollow": true,
+      "weight": 2
+    },
+    "notFoundHandling": {
+      "enabled": true,
+      "weight": 1
+    },
+    "mixedContent": {
+      "forbid": true,
+      "weight": 3
+    }
+  },
+  "links": {
+    "checkBroken": true,
+    "weight": 3,
+    "ratio": {
+      "minInternalRatio": 0.4,
+      "weight": 1
+    },
+    "anchorText": {
+      "weight": 1,
+      "genericPatterns": [
+        "click here", "here", "read more", "learn more", "more", "more info", "more information",
+        "this", "this page", "link", "this link", "go", "continue", "continue reading",
+        "selengkapnya", "baca selengkapnya", "baca lebih lanjut", "klik di sini", "klik disini",
+        "di sini", "disini", "lihat", "lihat detail", "info lengkap", "download", "unduh"
+      ]
+    },
+    "relAttributes": {
+      "trackNofollow": true,
+      "trackSponsored": true,
+      "trackUgc": true,
+      "warnOnExternalWithoutRel": true,
+      "weight": 1
+    }
+  },
+  "pageSpeed": {
+    "apiEndpoint": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed",
+    "strategies": ["mobile", "desktop"],
+    "apiKeyEnv": "PAGESPEED_API_KEY",
+    "timeoutMs": 45000,
+    "thresholds": {
+      "lcp": { "good": 2500, "needsImprovement": 4000, "unit": "ms" },
+      "inp": { "good": 200, "needsImprovement": 500, "unit": "ms" },
+      "cls": { "good": 0.1, "needsImprovement": 0.25, "unit": "score" },
+      "fcp": { "good": 1800, "needsImprovement": 3000, "unit": "ms" },
+      "ttfb": { "good": 800, "needsImprovement": 1800, "unit": "ms" }
+    },
+    "fallback": {
+      "enabled": true,
+      "compressionThresholdBytes": 1024,
+      "largeAssetThresholdBytes": 500000,
+      "weight": 2
+    },
+    "weight": 3
+  },
+  "socialResults": {
+    "openGraph": {
+      "required": ["og:title", "og:description", "og:image", "og:url"],
+      "optional": ["og:type", "og:site_name"],
+      "weight": 3
+    },
+    "twitterCard": {
+      "required": ["twitter:card", "twitter:title", "twitter:image"],
+      "optional": ["twitter:description", "twitter:site"],
+      "weight": 2
+    },
+    "imageCheck": {
+      "enabled": true,
+      "maxBytes": 5242880,
+      "minWidth": 200,
+      "minHeight": 200,
+      "weight": 2
+    }
+  },
+  "localSeo": {
+    "schemaTypes": ["LocalBusiness", "Organization", "Store", "Restaurant", "ProfessionalService"],
+    "requiredFields": ["name", "address", "telephone"],
+    "recommendedFields": ["geo", "openingHours"],
+    "phoneRegex": "(\\+?\\d[\\d\\s().-]{7,}\\d)",
+    "addressKeywords": ["street", "st", "road", "rd", "avenue", "ave", "suite", "floor", "jl.", "jalan", "kecamatan", "kelurahan", "kota", "provinsi", "zip", "postal"],
+    "hreflang": {
+      "enabled": true,
+      "requireXDefault": true,
+      "weight": 1
+    },
+    "weight": 2
+  },
+  "technology": {
+    "detect": {
+      "cms": true,
+      "frameworks": true,
+      "servers": true,
+      "cdn": true,
+      "analytics": true,
+      "tagManagers": true
+    },
+    "weight": 1
+  },
+  "seoStrategy": {
+    "richResultTypes": ["Article", "BreadcrumbList", "FAQPage", "Product", "WebSite", "Organization", "LocalBusiness", "HowTo", "Event", "Recipe", "VideoObject"],
+    "preferredRichResultTypes": ["Article", "BreadcrumbList", "FAQPage", "Product", "WebSite"],
+    "minTextToHtmlRatio": 0.08,
+    "minInternalLinks": 3,
+    "weight": 2
+  },
+  "keywordsRankings": {
+    "onPageDensity": {
+      "topN": 15,
+      "minWordLength": 3,
+      "stopWords": [
+        "the", "and", "for", "with", "that", "this", "from", "your", "have", "will",
+        "are", "was", "were", "not", "but", "you", "all", "can", "has", "had", "our",
+        "yang", "dan", "untuk", "dengan", "dari", "pada", "ini", "itu", "akan", "tidak",
+        "dalam", "adalah", "atau", "juga", "ke", "di", "sebagai", "oleh", "kami"
+      ],
+      "tfidfTopN": 10
+    },
+    "serpApi": {
+      "envKey": "SERPAPI_KEY",
+      "endpoint": "https://serpapi.com/search.json"
+    },
+    "gsc": {
+      "accessTokenEnv": "GSC_ACCESS_TOKEN",
+      "siteUrlEnv": "GSC_SITE_URL",
+      "endpoint": "https://www.googleapis.com/webmasters/v3/sites"
+    },
+    "weight": 0
+  },
+  "accessibility": {
+    "strategies": ["mobile", "desktop"],
+    "axeTags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"],
+    "impactWeights": {
+      "critical": 1,
+      "serious": 0.75,
+      "moderate": 0.5,
+      "minor": 0.25
+    },
+    "maxIssuesReported": 60,
+    "weight": 3
+  },
+  "images": {
+    "modernFormats": ["webp", "avif", "svg"],
+    "legacyFormats": ["jpg", "jpeg", "png", "gif", "bmp", "tiff"],
+    "largeImageBytes": 500000,
+    "weight": 1
+  },
+  "domainAnalytics": {
+    "dnsRecordTypes": ["A", "AAAA", "CNAME", "MX", "TXT"],
+    "sslWarnDays": 14,
+    "sslErrorDays": 0,
+    "whois": {
+      "envKey": "WHOIS_API_KEY",
+      "endpointEnv": "WHOIS_API_URL"
+    },
+    "domainAuthority": {
+      "envKey": "DOMAIN_AUTHORITY_API_KEY",
+      "endpointEnv": "DOMAIN_AUTHORITY_API_URL"
+    },
+    "traffic": {
+      "envKey": "TRAFFIC_API_KEY",
+      "endpointEnv": "TRAFFIC_API_URL"
+    },
+    "weight": 0
+  },
+  "priorities": {
+    "severityRank": { "error": 3, "warning": 2, "not_configured": 1, "pass": 0 },
+    "moduleImpact": {
+      "seoAnalysis": 1.0,
+      "siteCompliance": 1.0,
+      "pageSpeed": 1.0,
+      "links": 0.9,
+      "accessibility": 0.9,
+      "socialResults": 0.6,
+      "localSeo": 0.6,
+      "technology": 0.4,
+      "seoStrategy": 0.8
+    }
+  }
+}

@@ -1,0 +1,178 @@
+import type {
+  AuditItem,
+  AuditPriority,
+  AuditReport as CoreAuditReport,
+  AxeViolation,
+  CwvRating,
+  DataStatus,
+  ItemStatus,
+  MetricValue,
+  ModuleCounts,
+  ModuleId,
+  ModuleResult,
+  AccessibilityData,
+  DomainAnalyticsData,
+  KeywordsRankingsData,
+  LinksData,
+  LocalSeoData,
+  PageSpeedData,
+  SeoAnalysisData,
+  SeoStrategyData,
+  SiteComplianceData,
+  SocialData,
+  SummaryData,
+  TechnologyData,
+} from '@seo-audit/core';
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+
+export type {
+  AuditItem,
+  AuditPriority,
+  AxeViolation,
+  CwvRating,
+  DataStatus,
+  ItemStatus,
+  MetricValue,
+  ModuleCounts,
+  ModuleId,
+  ModuleResult,
+};
+
+/** Module id → payload type, so section components are fully type-safe. */
+export interface ModuleDataMap {
+  summary: SummaryData;
+  domainAnalytics: DomainAnalyticsData;
+  seoAnalysis: SeoAnalysisData;
+  siteCompliance: SiteComplianceData;
+  links: LinksData;
+  pageSpeed: PageSpeedData;
+  socialResults: SocialData;
+  localSeo: LocalSeoData;
+  technology: TechnologyData;
+  seoStrategy: SeoStrategyData;
+  keywordsRankings: KeywordsRankingsData;
+  accessibility: AccessibilityData;
+}
+
+export type TypedModules = { [K in ModuleId]: ModuleResult<ModuleDataMap[K]> };
+
+export type AuditReport = Omit<CoreAuditReport, 'modules'> & { modules: TypedModules };
+
+export const MODULE_MENU: Array<{ id: ModuleId; label: string; hint: string }> = [
+  { id: 'summary', label: 'Summary', hint: 'Overall score & priorities' },
+  { id: 'domainAnalytics', label: 'Domain Analytics', hint: 'DNS, SSL, WHOIS, traffic' },
+  { id: 'seoAnalysis', label: 'SEO Analysis', hint: 'Title, meta, headings, content' },
+  { id: 'siteCompliance', label: 'Site Compliance', hint: 'HTTPS, robots, sitemap, redirects' },
+  { id: 'links', label: 'Links', hint: 'Broken links, anchors, rel attributes' },
+  { id: 'pageSpeed', label: 'PageSpeed', hint: 'Core Web Vitals (LCP, INP, CLS)' },
+  { id: 'socialResults', label: 'Social Results', hint: 'Open Graph & Twitter Cards' },
+  { id: 'localSeo', label: 'Local SEO', hint: 'LocalBusiness schema, NAP, hreflang' },
+  { id: 'technology', label: 'Technology', hint: 'CMS, framework, CDN, analytics' },
+  { id: 'seoStrategy', label: 'SEO Strategy', hint: 'Rich results, breadcrumbs, linking' },
+  { id: 'keywordsRankings', label: 'Keywords Rankings', hint: 'SERP / GSC & on-page baseline' },
+  { id: 'accessibility', label: 'Accessibility', hint: 'axe-core WCAG violations' },
+];
+
+export const MODULE_TITLES: Record<ModuleId, string> = {
+  summary: 'Summary',
+  domainAnalytics: 'Domain Analytics',
+  seoAnalysis: 'SEO Analysis',
+  siteCompliance: 'Site Compliance',
+  links: 'Links',
+  pageSpeed: 'PageSpeed',
+  socialResults: 'Social Results',
+  localSeo: 'Local SEO',
+  technology: 'Technology',
+  seoStrategy: 'SEO Strategy',
+  keywordsRankings: 'Keywords Rankings',
+  accessibility: 'Accessibility',
+};
+
+export const DATA_STATUS_LABEL: Record<DataStatus, { label: string; tone: 'ok' | 'info' | 'warn' | 'muted' }> = {
+  live: { label: 'Live measurement', tone: 'ok' },
+  live_api: { label: 'Live API', tone: 'ok' },
+  baseline_fallback: { label: 'Baseline fallback', tone: 'warn' },
+  not_configured: { label: 'Not configured', tone: 'muted' },
+  error: { label: 'Module error', tone: 'warn' },
+};
+
+export function scoreColor(score: number | null): { text: string; bg: string; ring: string; dot: string; hex: string } {
+  if (score === null) {
+    return { text: 'text-slate-500', bg: 'bg-slate-100', ring: 'ring-slate-200', dot: 'bg-slate-400', hex: '#94a3b8' };
+  }
+  if (score >= 70) {
+    return { text: 'text-emerald-600', bg: 'bg-emerald-50', ring: 'ring-emerald-200', dot: 'bg-emerald-500', hex: '#10B981' };
+  }
+  if (score >= 40) {
+    return { text: 'text-amber-600', bg: 'bg-amber-50', ring: 'ring-amber-200', dot: 'bg-amber-400', hex: '#F59E0B' };
+  }
+  return { text: 'text-rose-600', bg: 'bg-rose-50', ring: 'ring-rose-200', dot: 'bg-rose-500', hex: '#EF4444' };
+}
+
+export function scoreBandLabel(score: number | null): string {
+  if (score === null) return 'Not scored';
+  if (score >= 70) return 'Good';
+  if (score >= 40) return 'Needs improvement';
+  return 'Poor';
+}
+
+export const STATUS_STYLE: Record<ItemStatus, { label: string; badge: string; dot: string; icon: string }> = {
+  pass: {
+    label: 'Pass',
+    badge: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
+    dot: 'bg-emerald-500',
+    icon: '✓',
+  },
+  warning: {
+    label: 'Warning',
+    badge: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
+    dot: 'bg-amber-400',
+    icon: '!',
+  },
+  error: {
+    label: 'Error',
+    badge: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200',
+    dot: 'bg-rose-500',
+    icon: '×',
+  },
+  not_configured: {
+    label: 'Not configured',
+    badge: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
+    dot: 'bg-slate-400',
+    icon: '–',
+  },
+};
+
+export function formatDate(iso: string | null | undefined): string {
+  if (!iso) return '—';
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
+}
+
+export function formatDuration(ms: number | null | undefined): string {
+  if (ms === null || ms === undefined) return '—';
+  if (ms < 1000) return `${ms} ms`;
+  return `${(ms / 1000).toFixed(1)} s`;
+}
+
+export function formatBytes(bytes: number | null | undefined): string {
+  if (bytes === null || bytes === undefined) return '—';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+}
+
+export function truncate(s: string | null | undefined, n: number): string {
+  if (!s) return '';
+  return s.length > n ? `${s.slice(0, n - 1)}…` : s;
+}

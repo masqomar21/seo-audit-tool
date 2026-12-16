@@ -1,0 +1,30 @@
+{
+  "name": "seo-audit-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Web SEO Audit Tool — 12-module rules engine, async audit worker, and dashboard.",
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,worker,web -c cyan,yellow,magenta \"pnpm dev:api\" \"pnpm dev:worker\" \"pnpm dev:web\"",
+    "dev:api": "pnpm --filter @seo-audit/api dev:api",
+    "dev:worker": "pnpm --filter @seo-audit/api dev:worker",
+    "dev:web": "pnpm --filter @seo-audit/web dev",
+    "build": "pnpm --filter @seo-audit/web build",
+    "start": "concurrently -n api,worker,web -c cyan,yellow,magenta \"pnpm start:api\" \"pnpm start:worker\" \"pnpm start:web\"",
+    "start:api": "pnpm --filter @seo-audit/api start:api",
+    "start:worker": "pnpm --filter @seo-audit/api start:worker",
+    "start:web": "pnpm --filter @seo-audit/web start",
+    "test": "pnpm --filter @seo-audit/core test",
+    "test:watch": "pnpm --filter @seo-audit/core test:watch",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @seo-audit/api db:migrate",
+    "setup": "bash scripts/setup.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3"
+  }
+}
