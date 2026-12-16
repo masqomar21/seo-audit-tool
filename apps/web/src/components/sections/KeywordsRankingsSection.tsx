@@ -129,7 +129,7 @@ function KeywordsRankingsSectionBase({ report }: { report: AuditReport }) {
               </ul>
             ) : (
               <p className="text-xs text-ink-3">
-                {data?.gsc.configured ? data.gsc.error ?? 'No GSC query rows.' : 'Set GSC_ACCESS_TOKEN and GSC_SITE_URL to import real query rankings.'}
+                {data?.gsc.configured ? data.gsc.error ?? 'No GSC query rows.' : 'Set GSC_SERVICE_ACCOUNT_FILE (or GSC_SERVICE_ACCOUNT_JSON) to import real query rankings.'}
               </p>
             )}
           </div>
