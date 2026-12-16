@@ -12,6 +12,7 @@ import {
   getTitle,
 } from '../parsers/html.js';
 import { countWords, extractKeywords, tokenize } from '../parsers/text.js';
+import { discoverGscSiteUrl, resolveGscAuth } from '../providers/gsc.js';
 
 /** Optional SERP API adapter (SerpApi-compatible). */
 export async function fetchSerpResults(
@@ -57,11 +58,35 @@ export async function fetchGscQueries(
   siteUrl: string,
   rules: EngineContext['rules'],
   env: Record<string, string | undefined>,
+  domainHint = '',
 ): Promise<KeywordsRankingsData['gsc']> {
-  const token = env[rules.keywordsRankings.gsc.accessTokenEnv] || env.GSC_ACCESS_TOKEN;
-  if (!token) return { configured: false, queries: [] };
-  const site = siteUrl || env[rules.keywordsRankings.gsc.siteUrlEnv] || '';
-  if (!site) return { configured: true, queries: [], error: 'GSC_SITE_URL not configured' };
+  const { auth, error: authError } = await resolveGscAuth(env);
+  if (!auth) {
+    return { configured: false, queries: [], ...(authError ? { error: authError } : {}) };
+  }
+
+  let token: string;
+  try {
+    token = await auth.getToken();
+  } catch (err) {
+    return {
+      configured: true,
+      queries: [],
+      error: err instanceof Error ? err.message : 'GSC token request failed',
+    };
+  }
+
+  // Explicit site wins; otherwise ask Search Console which properties the
+  // service account can actually see and pick the matching one.
+  let site = (siteUrl || env[rules.keywordsRankings.gsc.siteUrlEnv] || '').trim();
+  if (!site) {
+    const domain = domainHint || siteUrl;
+    const discovered = await discoverGscSiteUrl(domain, token);
+    if (!discovered.siteUrl) {
+      return { configured: true, queries: [], error: discovered.error ?? 'GSC_SITE_URL not configured' };
+    }
+    site = discovered.siteUrl;
+  }
 
   try {
     const end = new Date();
@@ -144,7 +169,7 @@ export const keywordsRankingsModule: ModuleDefinition<KeywordsRankingsData> = {
       : await fetchSerpResults(title || ctx.domain, ctx.domain, rules, env);
     const gsc = ctx.deps.gsc
       ? await ctx.deps.gsc(env.GSC_SITE_URL ?? ctx.origin, env)
-      : await fetchGscQueries(env.GSC_SITE_URL ?? ctx.origin, rules, env);
+      : await fetchGscQueries(env.GSC_SITE_URL ?? '', rules, env, ctx.domain);
 
     let source: KeywordsRankingsData['source'];
     let message: string;
@@ -181,7 +206,7 @@ export const keywordsRankingsModule: ModuleDefinition<KeywordsRankingsData> = {
           ? `Live data: ${serp.results.length} SERP result(s), ${gsc.queries.length} GSC query row(s).`
           : 'SERP API and Google Search Console are not configured — rankings are not estimated.',
       details: { serp, gsc },
-      recommendation: 'Configure SERPAPI_KEY or GSC_ACCESS_TOKEN + GSC_SITE_URL to enable live ranking data.',
+      recommendation: 'Configure SERPAPI_KEY, or GSC_SERVICE_ACCOUNT_JSON + GSC_SITE_URL, to enable live ranking data.',
     });
 
     const data: KeywordsRankingsData = { source, message, serp, gsc, onPage };

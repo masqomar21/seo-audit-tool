@@ -11,6 +11,7 @@ export { parseRobotsTxt, getRulesForBot, isPathAllowed, getSitemapsFromRobots, t
 export * from './parsers/sitemap.js';
 export * from './providers/pagespeed.js';
 export * from './providers/axe.js';
+export * from './providers/gsc.js';
 export { seoAnalysisModule } from './modules/seoAnalysis.js';
 export { siteComplianceModule } from './modules/siteCompliance.js';
 export { linksModule } from './modules/links.js';

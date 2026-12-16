@@ -298,18 +298,53 @@ All thresholds, weights, patterns and security lists are in `seo-rules.config.js
 | `CHROME_PATH` | system Chrome | Browser used for the axe-core scan |
 | `PAGESPEED_API_KEY` | — | Enables real Core Web Vitals |
 | `SERPAPI_KEY` | — | Live keyword rankings |
-| `GSC_ACCESS_TOKEN`, `GSC_SITE_URL` | — | Search Console query data |
+| `GSC_SERVICE_ACCOUNT_FILE`, `GSC_SERVICE_ACCOUNT_JSON` | — | Search Console via service account (auto-refreshing token) |
+| `GSC_SITE_URL` | auto-discovered | Pin the property, e.g. `sc-domain:example.com` |
+| `GSC_ACCESS_TOKEN` | — | Legacy static token (~1h, no auto-refresh) |
 | `WHOIS_API_KEY`, `WHOIS_API_URL` | — | WHOIS adapter |
 | `DOMAIN_AUTHORITY_API_KEY`, `DOMAIN_AUTHORITY_API_URL` | — | Domain Authority adapter |
 | `TRAFFIC_API_KEY`, `TRAFFIC_API_URL` | — | Traffic-estimate adapter |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | API base URL used by the web app |
+
+### Google Search Console setup
+
+GSC needs a credential, not just a key. The **service account** path is
+recommended: the token is signed locally and re-minted automatically, so there
+is no hourly manual refresh.
+
+1. Create a project at [console.cloud.google.com](https://console.cloud.google.com) and
+   enable **Google Search Console API** (APIs & Services → Library).
+2. Create a service account (IAM & Admin → Service Accounts) and download a
+   JSON key (Keys → Add key → Create new key → JSON).
+3. In Search Console → **Settings → Users and permissions → Add user**, add the
+   service account email (`...@....iam.gserviceaccount.com`) with *Restricted*
+   (read-only) permission.
+4. Point the app at the key:
+
+   ```bash
+   GSC_SERVICE_ACCOUNT_FILE=/root/.gsc-service-account.json   # or
+   GSC_SERVICE_ACCOUNT_JSON='{"type":"service_account",...}'  # inline or base64
+   GSC_SITE_URL=sc-domain:example.com   # optional — auto-discovered when empty
+   ```
+
+5. Verify before deploying:
+
+   ```bash
+   node scripts/check-gsc.mjs example.com
+   ```
+
+   It mints a token, lists the visible properties, resolves the one for the
+   domain, and runs a real 28-day `searchAnalytics/query`.
+
+`GSC_ACCESS_TOKEN` is still supported as a legacy fallback for a static OAuth
+token, but it expires after ~1 hour and is never refreshed.
 
 ---
 
 ## Testing
 
 ```bash
-pnpm test        # 161 vitest tests
+pnpm test        # 196 vitest tests
 ```
 
 Coverage focuses on the parts most likely to regress silently:

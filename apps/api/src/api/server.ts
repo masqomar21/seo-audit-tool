@@ -86,7 +86,11 @@ export function buildServer(): FastifyInstance {
     integrations: {
       pageSpeed: Boolean(process.env.PAGESPEED_API_KEY),
       serpApi: Boolean(process.env.SERPAPI_KEY),
-      gsc: Boolean(process.env.GSC_ACCESS_TOKEN && process.env.GSC_SITE_URL),
+      gsc: Boolean(
+        process.env.GSC_SERVICE_ACCOUNT_JSON?.trim() ||
+          process.env.GSC_SERVICE_ACCOUNT_FILE?.trim() ||
+          process.env.GSC_ACCESS_TOKEN?.trim(),
+      ),
       whois: Boolean(process.env.WHOIS_API_KEY && process.env.WHOIS_API_URL),
     },
   }));
