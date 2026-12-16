@@ -167,7 +167,7 @@ Base URL: `http://localhost:4000`
 | `GET` | `/api/audits/:id/progress` | Polling snapshot + event log |
 | `GET` | `/api/audits/:id/events` | SSE stream (`progress` / `complete` / `failed`) |
 | `GET` | `/api/audits/:id/modules/:moduleId` | Single module slice |
-| `GET` | `/api/audits/:id/export` | JSON download |
+| `GET` | `/api/audits/:id/export` | JSON download (`?format=md` for a fix-focused Markdown report) |
 | `DELETE` | `/api/audits/:id` | Delete audit |
 | `POST` | `/api/maintenance/prune` | Delete audits older than `days` |
 
@@ -262,7 +262,7 @@ curl -X POST http://localhost:4000/api/audits \
 - **Sidebar**: "Report Navigation" with a score pill and status dot (green ≥70, yellow 40–69, red <40), 12 module links with active mint `#10B981` accent, then "Check Another Site" with a rounded input and a full-width purple **Check** button (`#A78BFA` → hover `#8B5CF6`).
 - **Live progress**: SSE with polling fallback; the report swaps in place when the new audit completes.
 - **Sections**: summary gauge + pass/warn/error tiles + expandable Actionable Issues, SERP snippet preview, social share-card preview, PageSpeed LCP/INP/CLS cards with Mobile/Desktop toggle, accessibility violation cards, and filterable/searchable tables (All / Error / Warning / Pass).
-- **Exports**: JSON (client-side blob) and PDF (`jsPDF`, generated in the browser).
+- **Exports**: JSON (client-side blob), Markdown (`?format=md`, "Need to fix" report) and PDF (`jsPDF`, generated in the browser).
 - **Responsive**: sidebar becomes a slide-over drawer below `lg`; tables scroll inside their own containers.
 
 ---

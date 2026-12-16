@@ -2,7 +2,7 @@ import '../env.js';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import cors from '@fastify/cors';
 import { z } from 'zod';
-import { loadRules, normalizeInputUrl, validateTargetUrl, buildSsrfOptionsFromRules } from '@seo-audit/core';
+import { loadRules, normalizeInputUrl, validateTargetUrl, buildSsrfOptionsFromRules, renderAuditMarkdown } from '@seo-audit/core';
 import {
   createAudit,
   getAudit,
@@ -263,19 +263,44 @@ export function buildServer(): FastifyInstance {
     });
   });
 
-  /* ── GET /api/audits/:id/export — JSON download ── */
-  app.get('/api/audits/:id/export', async (request: FastifyRequest<{ Params: { id: string }; Querystring: { format?: string } }>, reply) => {
-    const { id } = request.params;
-    if (!isUuid(id)) return reply.code(400).send({ error: 'INVALID_ID', message: 'Audit id must be a UUID' });
-    const row = await getAudit(id);
-    if (!row || row.status !== 'completed' || !row.report) {
-      return reply.code(404).send({ error: 'NOT_FOUND', message: 'Completed audit report not found' });
-    }
-    const filename = `seo-audit-${row.domain ?? 'report'}-${id.slice(0, 8)}.json`;
-    reply.header('Content-Type', 'application/json; charset=utf-8');
-    reply.header('Content-Disposition', `attachment; filename="${filename}"`);
-    return reply.send(JSON.stringify(row.report, null, 2));
-  });
+  /* ── GET /api/audits/:id/export — JSON or Markdown download ── */
+  app.get(
+    '/api/audits/:id/export',
+    async (
+      request: FastifyRequest<{ Params: { id: string }; Querystring: { format?: string; passed?: string } }>,
+      reply,
+    ) => {
+      const { id } = request.params;
+      if (!isUuid(id)) return reply.code(400).send({ error: 'INVALID_ID', message: 'Audit id must be a UUID' });
+      const row = await getAudit(id);
+      if (!row || row.status !== 'completed' || !row.report) {
+        return reply.code(404).send({ error: 'NOT_FOUND', message: 'Completed audit report not found' });
+      }
+
+      const format = (request.query.format ?? 'json').toLowerCase();
+      const base = `seo-audit-${row.domain ?? 'report'}-${id.slice(0, 8)}`;
+
+      if (format === 'md' || format === 'markdown') {
+        const markdown = renderAuditMarkdown(row.report, {
+          includePassed: request.query.passed === '1' || request.query.passed === 'true',
+        });
+        reply.header('Content-Type', 'text/markdown; charset=utf-8');
+        reply.header('Content-Disposition', `attachment; filename="${base}.md"`);
+        return reply.send(markdown);
+      }
+
+      if (format !== 'json') {
+        return reply.code(400).send({
+          error: 'UNSUPPORTED_FORMAT',
+          message: 'Supported export formats: json (default), md.',
+        });
+      }
+
+      reply.header('Content-Type', 'application/json; charset=utf-8');
+      reply.header('Content-Disposition', `attachment; filename="${base}.json"`);
+      return reply.send(JSON.stringify(row.report, null, 2));
+    },
+  );
 
   /* ── GET /api/audits/:id/modules/:moduleId — single module slice ── */
   app.get(

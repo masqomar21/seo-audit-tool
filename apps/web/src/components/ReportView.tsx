@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import {
   ArrowUp,
   Download,
+  FileCode,
   FileText,
   Menu,
   ExternalLink,
@@ -17,6 +18,7 @@ import {
 import type { AuditReport, ModuleId } from '@/lib/format';
 import { formatDate, formatDuration, MODULE_MENU, scoreColor, truncate } from '@/lib/format';
 import { createAudit, fetchReport, subscribeToAudit } from '@/lib/api';
+import { markdownFileName, renderAuditMarkdown } from '@seo-audit/core/markdown';
 import { Sidebar, type CheckProgress } from '@/components/Sidebar';
 import { SummarySection } from '@/components/sections/SummarySection';
 import { DomainAnalyticsSection } from '@/components/sections/DomainAnalyticsSection';
@@ -103,6 +105,22 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
     const a = document.createElement('a');
     a.href = url;
     a.download = `seo-audit-${report.domain}-${report.id.slice(0, 8)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, [report]);
+
+  /* ── Export Markdown (fix-focused, same renderer as the API endpoint) ── */
+  const exportMarkdown = useCallback(() => {
+    const reportUrl =
+      typeof window !== 'undefined' ? `${window.location.origin}/report/${report.id}` : undefined;
+    const markdown = renderAuditMarkdown(report, { reportUrl });
+    const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = markdownFileName(report);
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -285,6 +303,16 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
               <Download className="h-3.5 w-3.5" aria-hidden />
               <span className="hidden sm:inline">Export JSON</span>
               <span className="sm:hidden">JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={exportMarkdown}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors hover:bg-sunken"
+              title="Download a Markdown file focused on what to fix"
+            >
+              <FileCode className="h-3.5 w-3.5" aria-hidden />
+              <span className="hidden sm:inline">Export MD</span>
+              <span className="sm:hidden">MD</span>
             </button>
             <button
               type="button"

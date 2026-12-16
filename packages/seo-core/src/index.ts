@@ -1,6 +1,7 @@
 export * from './types.js';
 export * from './rules.js';
 export * from './scoring.js';
+export * from './markdown.js';
 export * from './engine.js';
 export * from './security/url.js';
 export * from './http/fetcher.js';

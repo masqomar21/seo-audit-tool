@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./rules": "./src/rules.ts",
+    "./markdown": "./src/markdown.ts",
     "./parsers": "./src/parsers/index.ts"
   },
   "scripts": {
