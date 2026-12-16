@@ -98,12 +98,14 @@ export const DATA_STATUS_LABEL: Record<DataStatus, { label: string; tone: 'ok' |
 };
 
 /**
- * Score → colour. `text` is the AA-safe ink for labels; `hex` is the brighter
- * fill for the gauge stroke and bars where it is a graphic, not text.
+ * Score → colour. `text`/`bg`/`ring`/`dot` are utility classes; `hex` is the
+ * score's ink hex, used for the gauge arc, the module score bars, and the gauge
+ * number. All four hexes clear 4.5:1 on white, so the ring and the number can
+ * share one colour.
  */
 export function scoreColor(score: number | null): { text: string; bg: string; ring: string; dot: string; hex: string } {
   if (score === null) {
-    return { text: 'text-ink-3', bg: 'bg-sunken', ring: 'ring-line', dot: 'bg-ink-3', hex: '#94a3b8' };
+    return { text: 'text-ink-3', bg: 'bg-sunken', ring: 'ring-line', dot: 'bg-ink-3', hex: '#5b6b80' };
   }
   if (score >= 70) {
     return { text: 'text-success', bg: 'bg-success-tint', ring: 'ring-success/30', dot: 'bg-success-fill', hex: '#047857' };

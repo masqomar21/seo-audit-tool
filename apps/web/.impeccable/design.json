@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T11:45:01Z",
+  "title": "Design System: SEO Audit Tool",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Violet",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "#0f0625",
+          "#35007e",
+          "#5400b8",
+          "#722adf",
+          "#9156ff",
+          "#b37dff",
+          "#d3aeff",
+          "#f3ebff"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Signal Violet, Deep",
+        "canonical": "#6d28d9",
+        "tonalRamp": [
+          "#0d0521",
+          "#2d006e",
+          "#4a00a3",
+          "#6d28d9",
+          "#8b55f0",
+          "#a87cf7",
+          "#c6a8fb",
+          "#e8ddff"
+        ]
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Signal Violet, Tint",
+        "canonical": "#f5f3ff",
+        "tonalRamp": [
+          "#100a24",
+          "#2e2260",
+          "#57489e",
+          "#8a7bdd",
+          "#b9aef5",
+          "#d6cffb",
+          "#ebe7ff",
+          "#f5f3ff"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Signal Violet, Ink",
+        "canonical": "#5b21b6",
+        "tonalRamp": [
+          "#0c0418",
+          "#2a0a5e",
+          "#481594",
+          "#5b21b6",
+          "#8153d4",
+          "#a885e4",
+          "#cbb5f2",
+          "#eae0fb"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Verification Green",
+        "canonical": "#047857",
+        "tonalRamp": [
+          "#03110b",
+          "#00341d",
+          "#005537",
+          "#007656",
+          "#399976",
+          "#60bd98",
+          "#95dfbf",
+          "#e2f8ee"
+        ]
+      },
+      "success-fill": {
+        "role": "tertiary",
+        "displayName": "Verification Green, Fill",
+        "canonical": "#10b981",
+        "tonalRamp": [
+          "#03120c",
+          "#003a24",
+          "#00603e",
+          "#10885d",
+          "#3eb182",
+          "#6fd0a6",
+          "#a6e8ca",
+          "#dffcf0"
+        ]
+      },
+      "success-tint": {
+        "role": "tertiary",
+        "displayName": "Verification Green, Tint",
+        "canonical": "#ecfdf5",
+        "tonalRamp": [
+          "#04140d",
+          "#0b3a2a",
+          "#1c6248",
+          "#3d8c6c",
+          "#6bb493",
+          "#9bd2b9",
+          "#c9ebdc",
+          "#ecfdf5"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Caution Amber",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#190801",
+          "#510400",
+          "#7d1f00",
+          "#a34300",
+          "#c96627",
+          "#f0894e",
+          "#ffb585",
+          "#ffebdd"
+        ]
+      },
+      "warn-fill": {
+        "role": "tertiary",
+        "displayName": "Caution Amber, Fill",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "#1a0f01",
+          "#4d2a00",
+          "#7d4600",
+          "#b06500",
+          "#d98a1c",
+          "#f0ac52",
+          "#f8cf97",
+          "#fdf1dc"
+        ]
+      },
+      "warn-tint": {
+        "role": "tertiary",
+        "displayName": "Caution Amber, Tint",
+        "canonical": "#fffbeb",
+        "tonalRamp": [
+          "#1a1501",
+          "#4a3a06",
+          "#7a600f",
+          "#a98722",
+          "#cdae4f",
+          "#e6cd85",
+          "#f5e7bd",
+          "#fffbeb"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Alert Crimson",
+        "canonical": "#be123c",
+        "tonalRamp": [
+          "#1e0306",
+          "#600006",
+          "#91001a",
+          "#ba0839",
+          "#e34159",
+          "#ff687a",
+          "#ff9da6",
+          "#ffe5e6"
+        ]
+      },
+      "danger-fill": {
+        "role": "tertiary",
+        "displayName": "Alert Crimson, Fill",
+        "canonical": "#ef4444",
+        "tonalRamp": [
+          "#1e0505",
+          "#600909",
+          "#8f1313",
+          "#bd2323",
+          "#e54a4a",
+          "#f47d7d",
+          "#fbb0b0",
+          "#ffe4e4"
+        ]
+      },
+      "danger-tint": {
+        "role": "tertiary",
+        "displayName": "Alert Crimson, Tint",
+        "canonical": "#fff1f2",
+        "tonalRamp": [
+          "#1c0a0b",
+          "#521b1e",
+          "#853036",
+          "#b24d55",
+          "#d4737b",
+          "#eb9ba1",
+          "#f8c9cc",
+          "#fff1f2"
+        ]
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "Info Blue",
+        "canonical": "#0369a1",
+        "tonalRamp": [
+          "#030f19",
+          "#002a53",
+          "#00497e",
+          "#056aa2",
+          "#398cc7",
+          "#5eb0ed",
+          "#93d4ff",
+          "#e1f5ff"
+        ]
+      },
+      "info-fill": {
+        "role": "tertiary",
+        "displayName": "Info Blue, Fill",
+        "canonical": "#0ea5e9",
+        "tonalRamp": [
+          "#020f17",
+          "#00324f",
+          "#005a80",
+          "#0a82b5",
+          "#38a6d6",
+          "#6cc4e9",
+          "#a5dff5",
+          "#e0f6fe"
+        ]
+      },
+      "info-tint": {
+        "role": "tertiary",
+        "displayName": "Info Blue, Tint",
+        "canonical": "#f0f9ff",
+        "tonalRamp": [
+          "#05131a",
+          "#0e3247",
+          "#1d5775",
+          "#3a7fa3",
+          "#63a6c7",
+          "#93c7de",
+          "#c6e5f2",
+          "#f0f9ff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0b0d12",
+          "#202738",
+          "#3a445a",
+          "#59647b",
+          "#7a859e",
+          "#9ca8c2",
+          "#c2cce3",
+          "#eff2f9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#45556c",
+        "tonalRamp": [
+          "#0d1014",
+          "#252e3a",
+          "#404c5e",
+          "#5c6a80",
+          "#7d8b9f",
+          "#a1adbe",
+          "#c7cfdb",
+          "#eff2f6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Pencil Ink",
+        "canonical": "#5b6b80",
+        "tonalRamp": [
+          "#0f1114",
+          "#282e36",
+          "#444c58",
+          "#5f6a7a",
+          "#7f8b9b",
+          "#a3aebc",
+          "#c8d0d9",
+          "#eef1f5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0d0e10",
+          "#272a2e",
+          "#454a51",
+          "#646b74",
+          "#858d96",
+          "#a8b0b8",
+          "#ccd3da",
+          "#e2e8f0"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Hairline, Soft",
+        "canonical": "#eef2f6",
+        "tonalRamp": [
+          "#0e0f10",
+          "#292b2e",
+          "#474a4f",
+          "#666a71",
+          "#888d94",
+          "#abb0b7",
+          "#ced3d8",
+          "#eef2f6"
+        ]
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Sunken",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#0d0d0e",
+          "#25282a",
+          "#424548",
+          "#616468",
+          "#828689",
+          "#a5a9ac",
+          "#c9cdd0",
+          "#f1f2f3"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "#0d0d0e",
+          "#272729",
+          "#444546",
+          "#636466",
+          "#848587",
+          "#a7a8aa",
+          "#cbccce",
+          "#f1f2f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#282828",
+          "#464646",
+          "#656565",
+          "#868686",
+          "#aaaaaa",
+          "#cdcdcd",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Large numeric verdicts and the gauge value."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and section headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, table cells, issue messages."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase metadata eyebrows, table column heads, tile labels. The 11px floor."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Record IDs, DNS values, code snippets."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hairline",
+        "value": "0 1px 2px rgba(15,23,42,0.04)",
+        "purpose": "Cards, report header bar, dialog surfaces. Never stacked."
+      },
+      {
+        "name": "segmented-thumb",
+        "value": "0 1px 3px rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1)",
+        "purpose": "The selected pill inside the PageSpeed mobile/desktop segmented control."
+      },
+      {
+        "name": "drawer",
+        "value": "0 25px 50px -12px rgba(0,0,0,0.25)",
+        "purpose": "Mobile slide-over drawer only — the panel must visibly sit above the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Colour and background changes on hover/focus (Tailwind transition-colors)."
+      },
+      {
+        "name": "gauge-fill",
+        "value": "700ms ease-out",
+        "purpose": "Score gauge dash offset and score bar width on first render."
+      },
+      {
+        "name": "drawer-slide",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Mobile drawer translate and visibility."
+      },
+      {
+        "name": "progress-bar",
+        "value": "500ms ease-out",
+        "purpose": "Audit progress bar width while a job runs."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms !important",
+        "purpose": "Global prefers-reduced-motion override: transitions shortened, smooth scroll disabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "focus": {
+      "rule": ":focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; }",
+      "note": "One global treatment. Inputs suppress the outline because they draw an inset ring: border-color #7c3aed plus box-shadow 0 0 0 2px rgba(124,58,237,0.25)."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour. Used for Check, retry, and the sidebar submit.",
+      "html": "<button class=\"ds-btn-primary\">Check</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #7c3aed; color: #ffffff; border: none; border-radius: 8px; padding: 10px 20px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: #6d28d9; } .ds-btn-primary:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Low-emphasis action — Export JSON, back, and drawer close.",
+      "html": "<button class=\"ds-btn-secondary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>Export JSON</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #ffffff; color: #45556c; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-secondary:hover { background: #f1f5f9; } .ds-btn-secondary:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Terminal action — Export PDF. Carbon Ink so it does not compete with the violet primary.",
+      "html": "<button class=\"ds-btn-dark\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/></svg>Export PDF</button>",
+      "css": ".ds-btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #0f172a; color: #ffffff; border: none; border-radius: 8px; padding: 6px 12px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-dark:hover { background: #45556c; } .ds-btn-dark:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; } .ds-btn-dark:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Domain entry field. 16px text on mobile to prevent iOS zoom, 14px at sm and up.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"example.com\" aria-label=\"Domain or URL to audit\" />",
+      "css": ".ds-input { width: 100%; box-sizing: border-box; background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.5; transition: border-color 150ms cubic-bezier(0.4,0,0.2,1), box-shadow 150ms cubic-bezier(0.4,0,0.2,1); } .ds-input::placeholder { color: #5b6b80; } .ds-input:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.25); } .ds-input:disabled { background: #f1f5f9; cursor: not-allowed; } @media (min-width: 640px) { .ds-input { font-size: 14px; } }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The only bordered container. 16px radius, hairline shadow, tonal bands for inner grouping.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Audit Summary</h2><p class=\"ds-card-sub\">Weighted score across 9 scored modules</p><div class=\"ds-card-band\"><span class=\"ds-card-label\">Domain</span><span class=\"ds-card-value\">example.com</span></div></section>",
+      "css": ".ds-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } @media (min-width: 640px) { .ds-card { padding: 24px; } } .ds-card-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.025em; color: #0f172a; } .ds-card-sub { margin: 2px 0 0; font-size: 14px; color: #5b6b80; } .ds-card-band { margin-top: 16px; background: rgba(241,245,249,0.5); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; } .ds-card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; color: #5b6b80; } .ds-card-value { font-size: 14px; font-weight: 600; color: #0f172a; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Pass / warning / error state. Always dot + label + colour — never colour alone.",
+      "html": "<span class=\"ds-pill\"><span class=\"ds-pill-dot\"></span>Pass</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #047857; border-radius: 9999px; padding: 2px 10px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(4,120,87,0.3); } .ds-pill-dot { width: 6px; height: 6px; border-radius: 9999px; background: #10b981; flex-shrink: 0; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Table filter (All / Error / Warning / Pass). Selected is Carbon Ink; unselected is Sunken. Count badge is an 11px tabular number.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip-on\">All</button><button class=\"ds-chip\">Error</button><button class=\"ds-chip\">Warning</button></div>",
+      "css": ".ds-chip-row { display: inline-flex; flex-wrap: wrap; gap: 6px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; background: #f1f5f9; color: #45556c; border: none; border-radius: 8px; padding: 4px 10px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-chip:hover { background: #e2e8f0; } .ds-chip:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; } .ds-chip-on { background: #0f172a; color: #ffffff; } .ds-chip-on:hover { background: #0f172a; }"
+    },
+    {
+      "name": "Provenance Badge",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Data-source label (Live measurement / Baseline fallback / Not configured). Solid dot for live, 60% dot otherwise.",
+      "html": "<span class=\"ds-prov\"><span class=\"ds-prov-dot\"></span>Live measurement</span>",
+      "css": ".ds-prov { display: inline-flex; align-items: center; gap: 4px; background: #ecfdf5; color: #047857; border-radius: 6px; padding: 2px 8px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; box-shadow: inset 0 0 0 1px rgba(4,120,87,0.3); } .ds-prov-dot { width: 6px; height: 6px; border-radius: 9999px; background: #10b981; flex-shrink: 0; }"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Sidebar module link. Active is an accent-tint row with a leading dot — no side border.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item ds-nav-on\"><span class=\"ds-nav-dot\"></span><span>Summary</span></button><button class=\"ds-nav-item\"><span>Domain Analytics</span></button></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 260px; } .ds-nav-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; background: transparent; color: #45556c; border: none; border-radius: 8px; padding: 8px 12px; text-align: left; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-nav-item:hover { background: #f1f5f9; color: #0f172a; } .ds-nav-item:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; } .ds-nav-on { background: #f5f3ff; color: #5b21b6; font-weight: 600; } .ds-nav-on:hover { background: #f5f3ff; color: #5b21b6; } .ds-nav-dot { width: 6px; height: 6px; border-radius: 9999px; background: #7c3aed; flex-shrink: 0; }"
+    },
+    {
+      "name": "Score Gauge",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature component. The arc and the centre number use the same ink hex for the score, so the ring and the value read as one instrument.",
+      "html": "<div class=\"ds-gauge\"><svg width=\"168\" height=\"168\" viewBox=\"0 0 168 168\" class=\"ds-gauge-svg\"><circle cx=\"84\" cy=\"84\" r=\"77\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"14\"/><circle cx=\"84\" cy=\"84\" r=\"77\" fill=\"none\" stroke=\"#047857\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-dasharray=\"363 121\"/></svg><div class=\"ds-gauge-center\"><div class=\"ds-gauge-value\">75<span class=\"ds-gauge-den\">/100</span></div><span class=\"ds-gauge-band\">Good</span></div></div>",
+      "css": ".ds-gauge { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 168px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-gauge-svg { transform: rotate(-90deg); } .ds-gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; } .ds-gauge-value { display: flex; align-items: baseline; gap: 2px; font-size: 36px; font-weight: 700; letter-spacing: -0.025em; color: #047857; font-variant-numeric: tabular-nums; } .ds-gauge-den { font-size: 14px; font-weight: 500; color: #5b6b80; } .ds-gauge-band { margin-top: 4px; font-size: 12px; font-weight: 500; color: #5b6b80; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument Panel",
+    "overview": "This is a calibrated diagnostic instrument, not a dashboard. The interface exists to be read at a glance and then acted on: a score you can trust, the modules that produced it, and the fixes ranked by impact. Its character is precise and restrained — quiet, unhurried, dense without being cramped. Colour is never atmosphere; it appears only where it carries status or action, which is why the page reads as near-neutral with small, sharp signals.\n\nThe system is built for one person doing one job: a consultant reading a long report and deciding what to tell a client. That makes scanability and trust the governing qualities. Every status is stated twice — as a coloured mark and as a word — so a finding can never be misread by colour alone. Surfaces are flat and separated by tone, not by shadow, so depth never competes with data. The one deliberate flourish is the score gauge: the single place where scale, colour, and motion carry the verdict together, with the arc and the number drawn in the same colour so the ring and the value read as one instrument.",
+    "keyCharacteristics": [
+      "Flat surfaces separated by tonal layering, not shadow",
+      "Near-neutral page with four status hues used sparingly",
+      "Nothing below 11px; 11px carries uppercase metadata and count badges, 12px and up carries anything readable",
+      "Compact, calibrated controls with ≥24px hit areas",
+      "Status carried by icon or dot + label + colour, never colour alone"
+    ],
+    "rules": [
+      {
+        "name": "The Two-Channel Rule",
+        "body": "Status is always carried by at least two channels — icon or dot, plus a text label — and colour is the third. A pass state without its label is a defect.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Literal Colour",
+        "body": "The SERP preview title uses Google's link blue (#1a0dab) literally rather than a token. That preview's job is to look like the search result, so it is the single intentional exception to the token system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fill-Is-Graphic Rule",
+        "body": "*-fill tokens (#10b981, #f59e0b, #ef4444, #0ea5e9) exist for 6px status dots and the two-tone internal/external link-ratio bar — never for text, and not for the score gauge. The gauge arc, the module score bars, and the gauge number all use the score's ink hex, so the ring and the number are one colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The 11px Floor Rule",
+        "body": "Nothing in the interface is smaller than 11px, and 11px is reserved for uppercase metadata and the numeric count badges on filter chips. Anything a user reads as prose, a value, or a target is 12px or larger. There is no 9px or 10px step.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number that sits in a column or a gauge uses tabular-nums. Score values, counts, percentages, weights, and durations never shift width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Card-Is-The-Container Rule",
+        "body": "Data panels inside a card use a sunken tint band with no border. Form controls keep their own 1px border — they are controls, not panels. Where a panel needs a second level (the NAP entity list), the inner row steps to a deeper tint rather than adding a border.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces do not lift on hover. Hover changes tone (sunken tint) or text colour, not elevation.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Radius Ladder Rule",
+        "body": "16px for a container that holds a section, 12px for icon tiles and tappable list rows, 8px for anything you click or that groups data inside one, 6px for a badge or segmented control, 4px for inline code and tags, full round for a status pill. Never mix two radii at the same nesting level.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep every text pair at ≥4.5:1 against the surface it ships on; check the sunken and *-tint surfaces, not just white.",
+      "Do use *-fill only for dots and the link-ratio bar, and the *- ink for any text or gauge stroke of the same hue.",
+      "Do state status twice — icon or dot plus a label — before colour.",
+      "Do keep the 11px floor for metadata and 12px for anything readable.",
+      "Do give every interactive target at least 24×24px of hit area, even when the visual mark is smaller.",
+      "Do let the card be the container; group inner data with a sunken band or a divider.",
+      "Do honour prefers-reduced-motion — shorten transitions, stop smooth scroll, and swap state instantly instead of animating it."
+    ],
+    "donts": [
+      "Don't introduce a second typeface or a display face; Inter plus tabular figures is the whole voice.",
+      "Don't add a shadow to lift a surface on hover; change tone instead.",
+      "Don't use Signal Violet as decoration or a background wash — it is the action colour and its scarcity is the point.",
+      "Don't put a bordered rounded panel inside a card.",
+      "Don't use text-slate-* / bg-emerald-700 style raw palette utilities; colour resolves through the semantic tokens in globals.css. The one literal hex allowed in a component is the SERP preview's Google link blue.",
+      "Don't drop below 11px, and don't use 11px for anything but uppercase metadata and count badges.",
+      "Don't apply opacity-* to text to soften it; pick the next ink step.",
+      "Don't draw a per-component focus ring; the global :focus-visible rule owns it."
+    ]
+  }
+}

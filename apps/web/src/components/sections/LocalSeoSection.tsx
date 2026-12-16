@@ -30,7 +30,7 @@ function LocalSeoSectionBase({ report }: { report: AuditReport }) {
             {data?.businessEntities.length ? (
               <ul className="space-y-2.5">
                 {data.businessEntities.slice(0, 3).map((e, i) => (
-                  <li key={i} className="rounded-lg border border-line-soft bg-sunken/50 px-3 py-2.5">
+                  <li key={i} className="rounded-lg bg-sunken px-3 py-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-ink">{e.type}</span>
                       <span className={clsx('text-xs font-semibold', e.completeness >= 80 ? 'text-success' : 'text-warn')}>
