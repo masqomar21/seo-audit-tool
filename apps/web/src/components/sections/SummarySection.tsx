@@ -50,25 +50,25 @@ function SummarySectionBase({
               icon={<CheckCircle2 className="h-4 w-4" />}
               label="Passed"
               value={totals.passed}
-              className="border-success/30 bg-success-tint/60 text-success"
+              className="bg-success-tint/60 text-success"
             />
             <CountTile
               icon={<AlertTriangle className="h-4 w-4" />}
               label="Warnings"
               value={totals.warnings}
-              className="border-warn/30 bg-warn-tint/60 text-warn"
+              className="bg-warn-tint/60 text-warn"
             />
             <CountTile
               icon={<XCircle className="h-4 w-4" />}
               label="Errors"
               value={totals.errors}
-              className="border-danger/30 bg-danger-tint/60 text-danger"
+              className="bg-danger-tint/60 text-danger"
             />
             <CountTile
               icon={<MinusCircle className="h-4 w-4" />}
               label="Not configured"
               value={totals.notConfigured}
-              className="border-line bg-sunken text-ink-2"
+              className="bg-sunken text-ink-2"
             />
           </div>
 
@@ -90,12 +90,7 @@ function SummarySectionBase({
                     <span className="w-14 shrink-0 text-right text-xs font-semibold tabular-nums text-ink-2">
                       {module.score === null ? '—' : module.score}
                     </span>
-                    <span
-                      className={clsx(
-                        'hidden w-16 shrink-0 text-right text-xs font-medium sm:block',
-                        module.weight > 0 ? 'text-ink-3' : 'text-ink-3',
-                      )}
-                    >
+                    <span className="hidden w-16 shrink-0 text-right text-xs font-medium text-ink-3 sm:block">
                       {module.weight > 0 ? `w ${module.weight}%` : 'info'}
                     </span>
                   </button>
@@ -168,19 +163,19 @@ function PriorityRow({
     <li
       className={clsx(
         'overflow-hidden rounded-lg',
-        isError ? 'border-danger/30 bg-danger-tint/50' : 'border-warn/30 bg-warn-tint/50',
+        isError ? 'bg-danger-tint/50' : 'bg-warn-tint/50',
       )}
     >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-start gap-3 rounded-xl px-3.5 py-3 text-left"
+        className="flex w-full items-start gap-3 px-3.5 py-3 text-left"
         aria-expanded={open}
       >
         <span
           className={clsx(
             'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold',
-            isError ? 'bg-danger text-white' : 'bg-warn text-white',
+            isError ? 'bg-danger text-surface' : 'bg-warn text-surface',
           )}
         >
           {index}

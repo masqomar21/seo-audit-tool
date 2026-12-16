@@ -128,7 +128,7 @@ function LocalSeoSectionBase({ report }: { report: AuditReport }) {
           </div>
         ) : null}
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Local SEO checks" />
       </div>
     </Card>
   );

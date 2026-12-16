@@ -117,7 +117,7 @@ function SeoSocialSectionBase({ report }: { report: AuditReport }) {
             </div>
           </div>
 
-          <IssuesTable items={seo.items} />
+          <IssuesTable items={seo.items} label="SEO analysis checks" />
         </div>
       </Card>
 
@@ -134,7 +134,7 @@ function SeoSocialSectionBase({ report }: { report: AuditReport }) {
             <div className="min-w-0">
               <div className="mb-2 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Social Share Card Preview</div>
               <div className="overflow-hidden rounded-lg bg-surface">
-                <div className="relative aspect-[1.91/1] w-full overflow-hidden bg-gradient-to-br from-sunken to-sunken">
+                <div className="relative aspect-[1.91/1] w-full overflow-hidden bg-sunken">
                   {socialData?.cardPreview.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -198,7 +198,7 @@ function SeoSocialSectionBase({ report }: { report: AuditReport }) {
             </div>
           </div>
 
-          <IssuesTable items={social.items} />
+          <IssuesTable items={social.items} label="Social results checks" />
         </div>
       </Card>
     </>

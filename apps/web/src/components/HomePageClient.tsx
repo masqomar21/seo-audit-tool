@@ -81,7 +81,7 @@ export function HomePageClient() {
       {/* Header */}
       <header className="border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3.5 sm:px-6">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-success text-sm font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-success text-sm font-bold text-surface">
             S
           </span>
           <span className="text-sm font-bold tracking-tight text-ink">SEO Audit Tool</span>
@@ -124,11 +124,11 @@ export function HomePageClient() {
             <button
               type="submit"
               disabled={submitting || !url.trim()}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  <Loader2 className="h-4 w-4 animate-spin motion-pulse" aria-hidden />
                   Starting…
                 </>
               ) : (
@@ -164,7 +164,7 @@ export function HomePageClient() {
                   <li key={item.id}>
                     <Link
                       href={`/report/${item.id}`}
-                      className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-line hover:bg-sunken/60"
+                      className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:bg-sunken/60"
                     >
                       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${colors.bg} ${colors.text} ring-1 ${colors.ring}`}>
                         {item.score === null ? '—' : item.score}

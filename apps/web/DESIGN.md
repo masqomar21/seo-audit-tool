@@ -49,6 +49,16 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.43
+  prose:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.63
+  stat:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 600
+    lineHeight: 1.35
   label:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "0.6875rem"
@@ -401,7 +411,7 @@ An SVG ring (168px, 14px stroke) whose arc is drawn in the score's ink hex with 
 one colour for the ring and the number. A 12px band label sits beneath the value,
 `/100` sits beside it in Pencil Ink, and a screen-reader label is rendered in an
 `sr-only` span. The module score bars repeat the treatment at 6px tall with the
-same 700ms ease-out width transition.
+same 700ms ease-out scale transition (transform: scaleX, so the bar never triggers layout).
 
 ## Do's and Don'ts
 
@@ -417,7 +427,9 @@ same 700ms ease-out width transition.
 - **Do** let the card be the container; group inner data with a sunken band or a
   divider.
 - **Do** honour `prefers-reduced-motion` — shorten transitions, stop smooth
-  scroll, and swap state instantly instead of animating it.
+  scroll, and swap state instantly instead of animating it. Loading spinners
+  swap their rotation for a slow opacity pulse (`.motion-pulse`) rather than
+  freezing mid-turn.
 
 ### Don't:
 - **Don't** introduce a second typeface or a display face; Inter plus tabular

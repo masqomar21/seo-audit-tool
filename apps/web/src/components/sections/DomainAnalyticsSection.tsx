@@ -128,7 +128,7 @@ function DomainAnalyticsSectionBase({ report }: { report: AuditReport }) {
           adapters report <code className="mx-1 font-mono">not_configured</code> when their API keys are absent.
         </p>
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Domain analytics checks" />
       </div>
     </Card>
   );

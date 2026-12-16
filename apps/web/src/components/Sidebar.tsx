@@ -121,7 +121,7 @@ export function Sidebar({
       <aside
         ref={asideRef}
         className={clsx(
-          'no-print z-50 flex w-[280px] shrink-0 flex-col',
+          'no-print z-50 flex w-[280px] shrink-0 flex-col lg:order-1',
           'fixed inset-y-0 left-0 transform bg-surface transition-[transform,visibility] duration-200 lg:static lg:z-auto lg:translate-x-0 lg:bg-transparent',
           mobileOpen
             ? 'visible translate-x-0 shadow-2xl'
@@ -131,7 +131,7 @@ export function Sidebar({
         aria-modal={mobileOpen ? true : undefined}
         aria-label="Report navigation"
       >
-        <div className="flex h-full flex-col overflow-hidden border-line bg-surface lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:rounded-2xl lg:border lg:shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="flex h-full flex-col overflow-hidden border-line bg-surface lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:rounded-2xl lg:border lg:shadow-card">
           {/* Header */}
           <div className="flex items-center justify-between gap-2 border-b border-line-soft px-4 py-3.5">
             <h2 className="text-sm font-semibold tracking-tight text-ink">Report Navigation</h2>
@@ -206,11 +206,11 @@ export function Sidebar({
               <button
                 type="submit"
                 disabled={progress.active || !url.trim()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-surface transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {progress.active ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                    <Loader2 className="h-4 w-4 animate-spin motion-pulse" aria-hidden />
                     Auditing…
                   </>
                 ) : (
@@ -232,8 +232,8 @@ export function Sidebar({
                 </div>
                 <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-sunken">
                   <div
-                    className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out"
-                    style={{ width: `${Math.max(2, progress.progress)}%` }}
+                    className="h-full w-full origin-left rounded-full bg-accent transition-transform duration-500 ease-out"
+                    style={{ transform: `scaleX(${Math.max(0.02, progress.progress / 100)})` }}
                   />
                 </div>
                 {progress.message ? (

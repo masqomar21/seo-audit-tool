@@ -172,7 +172,7 @@ function PageSpeedSectionBase({ report }: { report: AuditReport }) {
           </div>
         ) : null}
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="PageSpeed checks" />
       </div>
     </Card>
   );

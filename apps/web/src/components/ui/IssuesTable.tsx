@@ -39,12 +39,15 @@ export function IssuesTable({
   filterable = true,
   emptyMessage = 'No checks in this module.',
   compact = false,
+  label = 'Audit checks',
 }: {
   items: AuditItem[];
   searchable?: boolean;
   filterable?: boolean;
   emptyMessage?: string;
   compact?: boolean;
+  /** Accessible name for this table's scroll region; must be unique per page. */
+  label?: string;
 }) {
   const [filter, setFilter] = useState<FilterValue>('all');
   const [search, setSearch] = useState('');
@@ -97,8 +100,8 @@ export function IssuesTable({
                     className={clsx(
                       'inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors',
                       active
-                        ? 'bg-ink text-white'
-                        : 'bg-sunken text-ink-2 hover:bg-sunken',
+                        ? 'bg-ink text-surface'
+                        : 'bg-sunken text-ink-2 hover:bg-line',
                     )}
                     aria-pressed={active}
                   >
@@ -106,7 +109,7 @@ export function IssuesTable({
                     <span
                       className={clsx(
                         'rounded-full px-1.5 text-[11px] tabular-nums',
-                        active ? 'bg-surface/20 text-white' : 'bg-surface text-ink-3',
+                        active ? 'bg-surface/20 text-surface' : 'bg-surface text-ink-3',
                       )}
                     >
                       {count}
@@ -141,15 +144,17 @@ export function IssuesTable({
           className="scroll-slim overflow-x-auto"
           tabIndex={0}
           role="region"
-          aria-label="Audit checks table"
+          aria-label={label}
         >
           <table className="w-full border-collapse text-left text-sm md:min-w-[520px]">
             <thead>
               <tr className="border-b border-line bg-sunken/80 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">
-                <th className="w-8 px-2 py-2.5" aria-label="Expand" />
-                <th className="px-3 py-2.5">Check</th>
-                <th className="hidden px-3 py-2.5 md:table-cell">Finding</th>
-                <th className="w-32 px-3 py-2.5 text-right">Status</th>
+                <th scope="col" className="w-8 px-2 py-2.5">
+                  <span className="sr-only">Expand</span>
+                </th>
+                <th scope="col" className="px-3 py-2.5">Check</th>
+                <th scope="col" className="hidden px-3 py-2.5 md:table-cell">Finding</th>
+                <th scope="col" className="w-32 px-3 py-2.5 text-right">Status</th>
               </tr>
             </thead>
             <tbody>

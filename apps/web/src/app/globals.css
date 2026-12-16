@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+/* Scan only the app's source — docs (DESIGN.md, .impeccable/design.json) live
+   beside it and would otherwise emit utilities from prose examples. */
+@source "../";
 
 /*
  * Semantic tokens. Every surface, text, action, and status role resolves here
@@ -45,6 +48,12 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Elevation — the card hairline is the only shadow in the system. */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Browser chrome — scrollbar thumb, outside the surface ramp. */
+  --color-scrollbar: #cbd5e1;
 }
 
 :root {
@@ -104,14 +113,14 @@ select:focus-visible {
 /* Slim scrollbars for long issue lists */
 .scroll-slim {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: var(--color-scrollbar) transparent;
 }
 .scroll-slim::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 .scroll-slim::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-scrollbar);
   border-radius: 999px;
 }
 
@@ -126,6 +135,21 @@ select:focus-visible {
   contain-intrinsic-size: auto 640px;
 }
 
+/*
+ * Loading indicators keep a slow opacity pulse under reduced motion rather
+ * than freezing mid-spin — the spinner still communicates "working" without
+ * rotation. Everything else snaps to its end state.
+ */
+@keyframes reduced-motion-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -137,6 +161,9 @@ select:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .motion-pulse {
+    animation: reduced-motion-pulse 1.6s ease-in-out infinite !important;
   }
 }
 

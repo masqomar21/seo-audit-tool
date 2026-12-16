@@ -60,12 +60,12 @@ export function ScoreGauge({
 /** Horizontal progress bar used for module scores. */
 export function ScoreBar({ score, className = '' }: { score: number | null; className?: string }) {
   const colors = scoreColor(score);
-  const width = score === null ? 0 : Math.max(0, Math.min(100, score));
+  const ratio = score === null ? 0 : Math.max(0, Math.min(100, score)) / 100;
   return (
     <div className={`h-1.5 w-full overflow-hidden rounded-full bg-sunken ${className}`}>
       <div
-        className="h-full rounded-full transition-[width] duration-700 ease-out"
-        style={{ width: `${width}%`, backgroundColor: colors.hex }}
+        className="h-full w-full origin-left rounded-full transition-transform duration-700 ease-out"
+        style={{ transform: `scaleX(${ratio})`, backgroundColor: colors.hex }}
       />
     </div>
   );

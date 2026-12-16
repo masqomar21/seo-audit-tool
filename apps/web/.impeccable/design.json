@@ -382,6 +382,14 @@
         "displayName": "Body",
         "purpose": "Prose, table cells, issue messages."
       },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Issue messages, recommendations, explanatory copy. The reading size."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Single-figure facts inside a module — link counts, schema counts, NAP values."
+      },
       "label": {
         "displayName": "Label",
         "purpose": "Uppercase metadata eyebrows, table column heads, tile labels. The 11px floor."
@@ -417,7 +425,7 @@
       {
         "name": "gauge-fill",
         "value": "700ms ease-out",
-        "purpose": "Score gauge dash offset and score bar width on first render."
+        "purpose": "Score gauge dash offset and score bar scale on first render."
       },
       {
         "name": "drawer-slide",
@@ -427,12 +435,12 @@
       {
         "name": "progress-bar",
         "value": "500ms ease-out",
-        "purpose": "Audit progress bar width while a job runs."
+        "purpose": "Audit progress bar scale while a job runs."
       },
       {
         "name": "reduced-motion",
         "value": "0.01ms !important",
-        "purpose": "Global prefers-reduced-motion override: transitions shortened, smooth scroll disabled."
+        "purpose": "Global prefers-reduced-motion override: transitions shortened, smooth scroll disabled. .motion-pulse keeps a slow opacity pulse for loading spinners."
       }
     ],
     "breakpoints": [

@@ -94,7 +94,7 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
         action={
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-surface transition-colors hover:bg-accent-strong"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             New audit
@@ -121,7 +121,7 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-surface transition-colors hover:bg-accent-strong"
             >
               New audit
             </Link>
@@ -134,11 +134,11 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
   // Loading / pending
   const pending = phase.kind === 'pending' ? phase : null;
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
-      <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
+      <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-card">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-tint text-accent ring-1 ring-accent/25">
-            <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+            <Loader2 className="h-5 w-5 animate-spin motion-pulse" aria-hidden />
           </span>
           <div>
             <h1 className="text-base font-semibold tracking-tight text-ink">
@@ -153,14 +153,14 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
         {pending ? (
           <>
             <div className="mt-5">
-              <div className="flex items-center justify-between text-xs font-medium text-ink-3">
+              <div className="flex items-center justify-between text-xs font-medium text-ink-3" role="status" aria-live="polite">
                 <span className="truncate pr-2">{pending.currentModule ? `Module: ${pending.currentModule}` : pending.message}</span>
                 <span className="tabular-nums">{Math.round(pending.progress)}%</span>
               </div>
               <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-sunken">
                 <div
-                  className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out"
-                  style={{ width: `${Math.max(2, pending.progress)}%` }}
+                  className="h-full w-full origin-left rounded-full bg-accent transition-transform duration-500 ease-out"
+                  style={{ transform: `scaleX(${Math.max(0.02, pending.progress / 100)})` }}
                 />
               </div>
             </div>
@@ -195,7 +195,7 @@ export function ReportPageClient({ auditId }: { auditId: string }) {
           This page updates automatically via server-sent events and falls back to polling if the stream drops.
         </p>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -211,8 +211,8 @@ function CenteredCard({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-center shadow-card">
         <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-sunken text-ink-2 ring-1 ring-line">
           {icon}
         </span>
@@ -220,6 +220,6 @@ function CenteredCard({
         <p className="mt-1 text-sm leading-relaxed text-ink-3">{body}</p>
         {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
       </div>
-    </div>
+    </main>
   );
 }

@@ -25,7 +25,7 @@ function KeywordsRankingsSectionBase({ report }: { report: AuditReport }) {
         <div
           className={clsx(
             'flex items-start gap-3 rounded-lg px-4 py-3 text-sm',
-            isFallback ? 'border-warn/30 bg-warn-tint/60 text-warn' : 'border-success/30 bg-success-tint/60 text-success',
+            isFallback ? 'bg-warn-tint/60 text-warn' : 'bg-success-tint/60 text-success',
           )}
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -140,7 +140,7 @@ function KeywordsRankingsSectionBase({ report }: { report: AuditReport }) {
           when a live SERP or Search Console integration responds — no positions are estimated or fabricated.
         </p>
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Keywords rankings checks" />
       </div>
     </Card>
   );

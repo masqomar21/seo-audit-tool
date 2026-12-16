@@ -44,7 +44,7 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
     error: null,
   });
 
-  const contentRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLElement>(null);
   const unsubscribeRef = useRef<(() => void) | null>(null);
 
   // Sections in DOM order (SEO + Social share a section, so use the first id)
@@ -250,6 +250,13 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
 
   return (
     <div className="min-h-screen bg-canvas">
+      <a
+        href="#report-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:border focus:border-line focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+      >
+        Skip to report
+      </a>
+
       {/* Top bar */}
       <header className="no-print sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1500px] items-center gap-3 px-4 py-3 sm:px-6">
@@ -263,7 +270,7 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
           </button>
 
           <a href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-success text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-success text-sm font-bold text-surface">
               S
             </span>
             <span className="hidden text-sm font-bold tracking-tight text-ink sm:block">SEO Audit Tool</span>
@@ -283,9 +290,9 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
               type="button"
               onClick={exportPdf}
               disabled={exportingPdf}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-ink-2 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-surface transition-colors hover:bg-ink-2 disabled:opacity-60"
             >
-              {exportingPdf ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <FileText className="h-3.5 w-3.5" aria-hidden />}
+              {exportingPdf ? <Loader2 className="h-3.5 w-3.5 motion-pulse" aria-hidden /> : <FileText className="h-3.5 w-3.5" aria-hidden />}
               <span className="hidden sm:inline">Export PDF</span>
               <span className="sm:hidden">PDF</span>
             </button>
@@ -294,20 +301,16 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
       </header>
 
       <div className="mx-auto flex max-w-[1500px] gap-6 px-4 py-6 sm:px-6">
-        <Sidebar
-          activeSection={activeSection}
-          onNavigate={navigate}
-          score={report.score}
-          onCheckSite={handleCheckSite}
-          progress={progress}
-          mobileOpen={mobileOpen}
-          onCloseMobile={closeMobile}
-        />
-
-        {/* Main content ~75% */}
-        <div ref={contentRef} className="min-w-0 flex-1 overflow-x-hidden lg:w-3/4">
+        {/* Main content ~75% — first in DOM so the h1 leads the heading outline;
+            visually placed after the sidebar at lg via flex order. */}
+        <main
+          id="report-content"
+          ref={contentRef}
+          tabIndex={-1}
+          className="min-w-0 flex-1 overflow-x-hidden lg:order-2 lg:w-3/4"
+        >
           {/* Domain header */}
-          <div className="no-print mb-5 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-6">
+          <div className="no-print mb-5 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-card sm:px-6">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="truncate text-xl font-bold tracking-tight text-ink sm:text-2xl">
@@ -398,7 +401,17 @@ export function ReportView({ initialReport }: { initialReport: AuditReport }) {
           <footer className="no-print mt-8 pb-4 text-center text-xs text-ink-3">
             Audit ID {report.id} · Engine v{report.meta.engineVersion} · {report.scoring.formula}
           </footer>
-        </div>
+        </main>
+
+        <Sidebar
+          activeSection={activeSection}
+          onNavigate={navigate}
+          score={report.score}
+          onCheckSite={handleCheckSite}
+          progress={progress}
+          mobileOpen={mobileOpen}
+          onCloseMobile={closeMobile}
+        />
       </div>
     </div>
   );

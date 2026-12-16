@@ -103,7 +103,7 @@ function AccessibilitySectionBase({ report }: { report: AuditReport }) {
           </>
         )}
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Accessibility checks" />
       </div>
     </Card>
   );
@@ -149,7 +149,7 @@ function ViolationCard({ violation, impact }: { violation: AxeViolation; impact:
           {violation.nodes.slice(0, 3).map((n, i) => (
             <li key={i} className="rounded-lg bg-ink px-2.5 py-2 text-xs text-surface">
               <div className="font-mono break-all">{n.html}</div>
-              {n.failureSummary ? <div className="mt-1 text-ink-3">{n.failureSummary}</div> : null}
+              {n.failureSummary ? <div className="mt-1 text-surface/80">{n.failureSummary}</div> : null}
             </li>
           ))}
         </ul>

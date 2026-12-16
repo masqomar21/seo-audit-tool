@@ -221,7 +221,7 @@ function SiteComplianceSectionBase({ report }: { report: AuditReport }) {
           </div>
         </div>
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Site compliance checks" />
       </div>
     </Card>
   );

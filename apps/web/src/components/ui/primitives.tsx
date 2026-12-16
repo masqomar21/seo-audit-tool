@@ -61,7 +61,7 @@ export function Card({
     <section
       id={id}
       className={clsx(
-        'section-anchor rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
+        'section-anchor rounded-2xl border border-line bg-surface shadow-card',
         className,
       )}
     >

@@ -39,8 +39,14 @@ function LinksSectionBase({ report }: { report: AuditReport }) {
             </span>
           </div>
           <div className="flex h-2 w-full overflow-hidden rounded-full bg-sunken">
-            <div className="h-full bg-success-fill transition-[width] duration-500" style={{ width: `${(data?.internalRatio ?? 0) * 100}%` }} />
-            <div className="h-full bg-info-fill transition-[width] duration-500" style={{ width: `${(data?.externalRatio ?? 0) * 100}%` }} />
+            <div
+              className="h-full origin-left bg-success-fill transition-transform duration-500"
+              style={{ transform: `scaleX(${data?.internalRatio ?? 0})` }}
+            />
+            <div
+              className="h-full origin-left bg-info-fill transition-transform duration-500"
+              style={{ transform: `scaleX(${data?.externalRatio ?? 0})` }}
+            />
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
             <Pill className="bg-sunken text-ink-2">nofollow {data?.nofollow ?? 0}</Pill>
@@ -120,7 +126,7 @@ function LinksSectionBase({ report }: { report: AuditReport }) {
           </div>
         </div>
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Links checks" />
       </div>
     </Card>
   );

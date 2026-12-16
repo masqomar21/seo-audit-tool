@@ -97,7 +97,7 @@ function SeoStrategySectionBase({ report }: { report: AuditReport }) {
           </div>
         ) : null}
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="SEO strategy checks" />
       </div>
     </Card>
   );

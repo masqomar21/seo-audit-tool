@@ -101,7 +101,7 @@ function TechnologySectionBase({ report }: { report: AuditReport }) {
           </div>
         </div>
 
-        <IssuesTable items={mod.items} />
+        <IssuesTable items={mod.items} label="Technology checks" />
       </div>
     </Card>
   );
